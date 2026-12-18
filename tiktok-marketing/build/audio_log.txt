@@ -1,0 +1,29 @@
+TOTAL 59.97
+hook 0.25 4.68
+intro 4.86 9.1
+s1 9.28 23.38
+s2 23.56 35.97
+s3 36.15 47.27
+real 47.45 50.79
+cta 50.97 58.77
+s1_search 12.84
+s1_filter 14.85
+s1_open 16.74
+s1_rating 17.19
+s1_page 18.02
+s1_rep 19.01
+s1_pick 20.88
+s2_hook 27.17
+s2_q 28.87
+s2_tip 32.21
+s2_caption 33.2
+s2_invite 34.92
+s3_post 39.82
+s3_reply 41.14
+s3_bio 43.68
+s3_rel 45.09
+real_1 49.04
+real_2 49.71
+real_3 50.08
+cta_eu 52.3
+cta_end 56.93
