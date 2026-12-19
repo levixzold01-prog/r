@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Inter',sans-serif}
+#root{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+#bg{position:absolute;inset:-40px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.deco{position:absolute;font-weight:900;color:rgba(255,255,255,.14);font-size:90px}
+/* scene 1 */
+#s1,#s4{position:absolute;inset:0}
+.kline{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;letter-spacing:-2px;text-shadow:0 8px 0 rgba(0,0,0,.18)}
+.small{font-size:64px;font-weight:800;letter-spacing:-1px}
+.big{font-size:118px;line-height:1.02}
+.hl{background:#FFD23F;color:#1b1340;padding:0 22px;border-radius:22px;display:inline-block}
+.hl2{background:#FF5C8A;color:#fff;padding:0 22px;border-radius:22px;display:inline-block}
+#stamp{position:absolute;left:60px;right:60px;top:820px;height:190px;display:flex;align-items:center;justify-content:center;
+  background:#FFD23F;color:#1b1340;font-weight:900;font-size:92px;border-radius:30px;border:8px solid #1b1340;box-shadow:14px 14px 0 #1b1340;letter-spacing:-2px}
+/* screen recording */
+#screen{position:absolute;left:60px;top:170px;width:960px;height:1170px;border-radius:44px;overflow:hidden;background:#212121;
+  box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.12)}
+#cam{position:absolute;inset:0;transform-origin:0 0}
+#topbar{position:absolute;left:0;right:0;top:0;height:120px;display:flex;align-items:center;padding:0 40px;color:#ececec;font-size:38px;font-weight:600;border-bottom:1px solid #303030;background:#212121;z-index:3}
+#topbar .menu{width:44px;height:30px;border-top:5px solid #bbb;border-bottom:5px solid #bbb;position:relative;margin-right:34px}
+#topbar .menu:after{content:"";position:absolute;left:0;right:12px;top:7.5px;border-top:5px solid #bbb}
+#topbar .chev{color:#999;margin-left:12px;font-size:30px}
+#topbar .new{margin-left:auto;width:56px;height:56px;border:4px solid #bbb;border-radius:14px;position:relative}
+#empty{position:absolute;left:0;right:0;top:430px;text-align:center;color:#ececec;font-size:54px;font-weight:600}
+#inputbox{position:absolute;left:34px;right:34px;bottom:44px;min-height:132px;background:#303030;border-radius:46px;padding:30px 120px 30px 44px;color:#ececec;font-size:35px;line-height:1.42;border:3px solid transparent;z-index:2}
+#inputbox .ph{color:#8e8e8e}
+#inputbox .caret{display:inline-block;width:3px;height:40px;background:#fff;vertical-align:-8px;margin-left:2px}
+#sendbtn{position:absolute;right:22px;bottom:22px;width:86px;height:86px;border-radius:50%;background:#676767;display:flex;align-items:center;justify-content:center;color:#212121;font-size:48px;font-weight:900}
+.var{background:#FFD23F;color:#1b1340;border-radius:10px;padding:0 6px;font-weight:700}
+#tip{position:absolute;background:#FF5C8A;color:#fff;font-weight:800;font-size:34px;padding:16px 26px;border-radius:20px;white-space:nowrap;z-index:5;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+#tip:after{content:"";position:absolute;left:50px;bottom:-18px;border:12px solid transparent;border-top:14px solid #FF5C8A;border-bottom:0}
+#cursor{position:absolute;width:56px;height:56px;z-index:6}
+#ripple{position:absolute;border-radius:50%;border:6px solid #FFD23F;z-index:6}
+#chat{position:absolute;left:0;right:0;top:120px;bottom:0;overflow:hidden}
+#chatin{position:absolute;left:0;right:0;top:0;padding:40px 34px 260px}
+#ubub{margin-left:150px;background:#303030;color:#ececec;border-radius:36px;padding:28px 36px;font-size:31px;line-height:1.42}
+#ai{margin-top:40px;display:flex;gap:22px;color:#ececec}
+#aiav{flex:none;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#7C5CFF,#22D3EE);display:flex;align-items:center;justify-content:center;font-size:34px}
+#aitxt{font-size:31px;line-height:1.45;flex:1}
+#aitxt b{color:#fff}
+.idea{margin-top:22px;padding:22px 26px;border-radius:24px;background:#2a2a2a;border:2px solid #3a3a3a}
+.idea .n{display:inline-block;width:46px;height:46px;line-height:46px;text-align:center;border-radius:50%;background:#7C5CFF;color:#fff;font-weight:800;margin-right:12px;font-size:28px}
+.idea .t{font-weight:800;color:#fff}
+.idea .p{color:#aaa;font-size:27px}
+.idea .c{color:#22D3EE;font-size:27px;font-weight:700}
+.dots span{display:inline-block;width:18px;height:18px;border-radius:50%;background:#bbb;margin-right:10px}
+#rec{position:absolute;left:96px;top:96px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:30px;padding:10px 22px;border-radius:40px;z-index:7;display:flex;align-items:center;gap:12px}
+#rec i{width:20px;height:20px;border-radius:50%;background:#ff3b3b;display:inline-block}
+#stepchip{position:absolute;right:80px;top:92px;background:#FFD23F;color:#1b1340;font-weight:900;font-size:32px;padding:12px 26px;border-radius:40px;z-index:7}
+#pronto{position:absolute;left:0;right:0;top:420px;text-align:center;z-index:8}
+#pronto span{display:inline-block;background:#22C55E;color:#fff;font-weight:900;font-size:120px;padding:10px 60px;border-radius:40px;border:8px solid #fff;box-shadow:0 20px 0 rgba(0,0,0,.25);letter-spacing:-3px}
+#five{position:absolute;left:0;right:0;top:640px;text-align:center;z-index:8}
+#five span{display:inline-block;background:#1b1340;color:#FFD23F;font-weight:900;font-size:58px;padding:16px 40px;border-radius:30px}
+/* scene 4 */
+#cbox{position:absolute;left:70px;right:70px;top:930px;background:#fff;border-radius:40px;padding:34px 36px;box-shadow:0 24px 0 rgba(0,0,0,.2)}
+#cbox .hd{font-weight:800;font-size:34px;color:#1b1340;margin-bottom:24px}
+.cm{display:flex;gap:20px;align-items:center;margin-bottom:22px}
+.av{width:72px;height:72px;border-radius:50%;flex:none}
+.cm .tx{flex:1;font-size:36px;color:#333}
+.cm .tx b{display:block;font-size:26px;color:#888;font-weight:600}
+#cinput{display:flex;align-items:center;gap:18px;background:#f1f1f5;border-radius:40px;padding:18px 26px;font-size:38px;color:#1b1340;font-weight:800}
+#cinput .ph{color:#999;font-weight:500}
+#heart{position:absolute;font-size:80px}
+#arrow{position:absolute;left:0;right:0;text-align:center;font-size:100px;top:1275px}
+/* captions */
+#caps{position:absolute;left:40px;right:40px;text-align:center;z-index:20}
+#caps .w{display:inline-block;font-weight:900;font-size:76px;color:#fff;margin:0 18px;letter-spacing:-1px;text-transform:uppercase;
+  -webkit-text-stroke:14px #120c2c;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+#caps .w.on{color:#FFD23F}
+#flash{position:absolute;inset:0;background:#fff;z-index:30;pointer-events:none}
+#mascot{position:absolute;width:360px;height:440px;z-index:15;transform-origin:50% 0%}
+#prog{position:absolute;left:0;top:0;height:10px;background:#FFD23F;z-index:31}
+.conf{position:absolute;width:22px;height:34px;border-radius:5px;z-index:9}
+</style></head>
+<body><div id="root">
+  <div id="bg"></div>
+  <div id="s1">
+    <div class="kline" id="k1" style="top:300px"><div class="small">Você tem um</div><div class="big"><span class="hl">PRODUTO</span> 📦</div><div class="small" style="margin-top:14px">pra vender...</div></div>
+    <div class="kline" id="k2" style="top:640px"><div class="small">mas não sabe</div><div class="big"><span class="hl2">O QUE POSTAR?</span></div></div>
+    <div class="deco" id="q1" style="font-size:150px;color:#FFD23F;left:90px;top:600px">?</div>
+    <div class="deco" id="q2" style="font-size:120px;color:#fff;right:110px;top:560px">?</div>
+    <div class="deco" id="q3" style="font-size:100px;color:#FF5C8A;right:80px;top:880px">?</div>
+    <div id="stamp">COPIE ESTE PROMPT! 👇</div>
+  </div>
+  <div id="screenwrap" class="abs" style="inset:0">
+    <div id="screen"><div id="cam">
+      <div id="topbar"><div class="menu"></div>ChatGPT <span class="chev">▾</span><div class="new"></div></div>
+      <div id="empty">Como posso ajudar?</div>
+      <div id="chat"><div id="chatin">
+        <div id="ubub"></div>
+        <div id="ai"><div id="aiav">✦</div><div id="aitxt"></div></div>
+      </div></div>
+      <div id="inputbox"><span id="itxt"></span><div id="sendbtn">↑</div></div>
+      <div id="tip">✏️ Troque pelo seu produto!</div>
+      <div id="ripple"></div>
+      <svg id="cursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L8 15.5 L11.5 22 L14.5 20.6 L11 14.2 L18 14 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div></div>
+    <div id="rec"><i></i>REC <span id="rectime">00:00</span></div>
+    <div id="stepchip">PASSO 1</div>
+    <div id="pronto"><span>PRONTO! ✅</span></div>
+    <div id="five"><span>5 ideias de conteúdo 💡</span></div>
+  </div>
+  <div id="s4">
+    <div class="kline" id="c1" style="top:250px"><div class="small">Quer aprender a conquistar</div><div class="small">sua</div></div>
+    <div class="kline" id="c2" style="top:420px"><div class="big"><span class="hl">PRIMEIRA</span></div><div class="big" style="margin-top:14px"><span class="hl">VENDA?</span></div></div>
+    <div class="kline" id="c3" style="top:740px"><div class="small">no marketing digital 🚀</div></div>
+    <div id="cbox">
+      <div class="hd">💬 Comentários</div>
+      <div class="cm"><div class="av" style="background:linear-gradient(135deg,#FFB86B,#FF5C8A)"></div><div class="tx"><b>@seu_seguidor</b>Que dica boa! 🔥</div></div>
+      <div id="cinput"><div class="av" style="width:56px;height:56px;background:linear-gradient(135deg,#7C5CFF,#22D3EE)"></div><span id="ctxt"></span></div>
+    </div>
+    <div id="heart">❤️</div>
+    <div id="arrow">👇</div>
+  </div>
+  <svg id="mascot" viewBox="0 0 360 440">
+    <defs>
+      <linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd6ff"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFB800"/></radialGradient>
+    </defs>
+    <ellipse cx="180" cy="428" rx="110" ry="12" fill="rgba(0,0,0,.25)"/>
+    <g id="mbody">
+      <g id="armL"><rect x="62" y="300" width="34" height="96" rx="17" fill="#7C5CFF" stroke="#1b1340" stroke-width="7"/><circle cx="79" cy="396" r="22" fill="#fff" stroke="#1b1340" stroke-width="7"/></g>
+      <g id="armR"><rect x="264" y="300" width="34" height="96" rx="17" fill="#7C5CFF" stroke="#1b1340" stroke-width="7"/><circle cx="281" cy="396" r="22" fill="#fff" stroke="#1b1340" stroke-width="7"/></g>
+      <rect x="100" y="290" width="160" height="120" rx="42" fill="#7C5CFF" stroke="#1b1340" stroke-width="8"/>
+      <rect x="146" y="318" width="68" height="40" rx="12" fill="#FFD23F" stroke="#1b1340" stroke-width="6"/>
+      <text x="180" y="348" text-anchor="middle" font-family="Inter" font-weight="900" font-size="26" fill="#1b1340">AI</text>
+      <g id="mhead">
+        <line x1="180" y1="70" x2="180" y2="28" stroke="#1b1340" stroke-width="8"/>
+        <circle id="ant" cx="180" cy="24" r="18" fill="url(#glow)" stroke="#1b1340" stroke-width="7"/>
+        <rect x="50" y="66" width="260" height="220" rx="80" fill="url(#bodyg)" stroke="#1b1340" stroke-width="9"/>
+        <rect x="34" y="150" width="26" height="62" rx="12" fill="#FF5C8A" stroke="#1b1340" stroke-width="7"/>
+        <rect x="300" y="150" width="26" height="62" rx="12" fill="#FF5C8A" stroke="#1b1340" stroke-width="7"/>
+        <rect x="80" y="104" width="200" height="146" rx="60" fill="#1b1340"/>
+        <g id="eyes">
+          <ellipse id="eyeL" cx="138" cy="160" rx="20" ry="26" fill="#22D3EE"/>
+          <ellipse id="eyeR" cx="222" cy="160" rx="20" ry="26" fill="#22D3EE"/>
+          <circle cx="144" cy="150" r="7" fill="#fff"/><circle cx="228" cy="150" r="7" fill="#fff"/>
+        </g>
+        <ellipse cx="104" cy="206" rx="16" ry="9" fill="#FF5C8A" opacity=".7"/>
+        <ellipse cx="256" cy="206" rx="16" ry="9" fill="#FF5C8A" opacity=".7"/>
+        <rect id="mouth" x="160" y="204" width="40" height="12" rx="6" fill="#22D3EE"/>
+      </g>
+    </g>
+  </svg>
+  <div id="conf"></div>
+  <div id="caps"></div>
+  <div id="flash"></div>
+  <div id="prog"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let T=null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const eob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rnd(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function show(el,v){el.style.display=v?'':'none'}
+function pop(el,t,s,d=.35,extra=''){const p=prog(t,s,d);el.style.opacity=p>0?1:0;el.style.transform=`scale(${p>0?eob(p):0}) ${extra}`;}
+
+// background
+const bg=$('bg');
+const blobs=[];const cols=['#7C5CFF','#22D3EE','#FF5C8A','#FFD23F'];
+for(let i=0;i<4;i++){const b=document.createElement('div');b.className='blob';b.style.width=b.style.height=(520+i*90)+'px';b.style.background=cols[i];bg.appendChild(b);blobs.push(b)}
+const decos=[];const sym=['+','✦','○','+','✦','○','+','✦'];
+for(let i=0;i<8;i++){const d=document.createElement('div');d.className='deco';d.textContent=sym[i];bg.appendChild(d);decos.push(d)}
+// confetti
+const confs=[];const ccols=['#FFD23F','#FF5C8A','#22D3EE','#7C5CFF','#22C55E','#fff'];
+for(let i=0;i<70;i++){const c=document.createElement('div');c.className='conf';c.style.background=ccols[i%6];$('conf').appendChild(c);confs.push(c)}
+
+const prompt_html=(n)=>{ // n chars typed
+  const P=T.prompt;const a=P.indexOf('['),b=P.indexOf(']')+1;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const s=P.slice(0,n);
+  if(n<=a) return esc(s);
+  return esc(P.slice(0,a))+'<span class="var">'+esc(P.slice(a,Math.min(n,b)))+'</span>'+esc(P.slice(b,Math.max(b,n)));
+};
+const IDEAS=[
+ ['Falta de tempo','“Resolva isso em 5 minutos por dia”','Salve para testar depois!'],
+ ['Não sabe por onde começar','“O primeiro passo que ninguém te conta”','Comente “QUERO” e receba o guia'],
+ ['Medo de errar','“3 erros que você pode evitar hoje”','Compartilhe com um amigo'],
+ ['Excesso de informação','“O método simples em 3 passos”','Siga para ver a parte 2'],
+ ['Dúvida se funciona pra ele','“Veja na prática como usar”','Mande sua dúvida nos comentários'],
+];
+const AI_INTRO='Claro! Aqui estão 5 problemas do seu público e ideias de vídeos curtos para cada um:';
+function aiHTML(n){ // n chars revealed across stream
+  let left=n;const take=s=>{const r=s.slice(0,Math.max(0,left));left-=s.length;return r};
+  let h='<div>'+take(AI_INTRO)+'</div>';
+  IDEAS.forEach((it,i)=>{ if(left<=0) return;
+    const p=take('Problema: '+it[0]); const t=take(it[1]); const c=take('👉 CTA: '+it[2]);
+    h+=`<div class="idea"><div class="t"><span class="n">${i+1}</span>${t}</div><div class="p">${p}</div><div class="c">${c}</div></div>`;});
+  return h;
+}
+const AI_TOTAL=AI_INTRO.length+IDEAS.reduce((s,it)=>s+('Problema: '+it[0]).length+it[1].length+('👉 CTA: '+it[2]).length,0);
+
+// camera keyframes (hard cuts) for screen: [time, scale, fx, fy] (focus point in screen coords)
+const CAM=[[6.0,1,480,585],[9.0,1.22,0,2000],[12.4,1.16,0,2000],[15.6,1.08,480,800],[18.4,1.25,0,2000],[20.0,1.5,2000,2000],[20.75,1,480,585],[25.0,1,480,585],[28.2,1.1,480,2000]];
+function camAt(t){let k=CAM[0];for(const c of CAM) if(t>=c[0]) k=c;const i=CAM.indexOf(k);const nx=CAM[i+1];
+  const dur=nx?nx[0]-k[0]:3; const drift=1+0.04*prog(t,k[0],dur); return [k[1]*drift,k[2],k[3]];}
+
+function renderMascot(t,f){
+  const m=$('mascot');
+  // pose per scene
+  let x,y,s,rot=0;
+  const sc=T.scenes;
+  if(t<sc[1]){ // intro: drop in
+    const p=eob(prog(t,0.1,.6)); x=360; y=lerp(-500,1090,p); s=1.0;
+  } else if(t<sc[3]){ x=20; y=1520; s=.8; if(t<sc[1]+.5){const p=eob(prog(t,sc[1],.5)); y=lerp(1950,1520,p);} }
+  else { x=20; y=1520; s=.8; }
+  const bob=Math.sin(t*5.2)*10; const squash=1+Math.sin(t*10.4)*.015;
+  // reaction
+  if(t>2.06&&t<3.4) rot=Math.sin(t*6)*6; // confused tilt
+  m.style.left=x+'px'; m.style.top=(y+bob)+'px';
+  m.style.transform=`rotate(${rot}deg) scale(${s},${s*squash})`;
+  // arms
+  let aL=0,aR=0;
+  if(t<2.0){aR=-20+Math.sin(t*8)*20}
+  else if(t<3.4){aR=-150+Math.sin(t*9)*12; aL=10} // scratching head
+  else if(t<sc[1]){aL=150+Math.sin(t*14)*10;aR=-150-Math.sin(t*14)*10} // excited
+  else if(t<sc[2]){aR=-115+Math.sin(t*4)*6;aL=10} // pointing up to screen
+  else if(t<sc[3]){ if(t>T.ding){aL=160+Math.sin(t*16)*14;aR=-160-Math.sin(t*16)*14}else{aR=-40;aL=20}} // celebrate
+  else {aR=-140+Math.sin(t*10)*28;aL=15} // waving
+  $('armL').setAttribute('transform',`rotate(${aL} 79 310)`);
+  $('armR').setAttribute('transform',`rotate(${aR} 281 310)`);
+  // head tilt
+  $('mhead').setAttribute('transform',`rotate(${Math.sin(t*2.3)*4} 180 280)`);
+  // blink
+  const bp=(t%3.1); const bl=bp<.12?Math.abs(Math.cos(bp/.12*Math.PI)):1;
+  $('eyeL').setAttribute('ry',26*bl); $('eyeR').setAttribute('ry',26*bl);
+  // happy eyes when celebrating
+  const mo=T.mouth[f]||0;
+  $('mouth').setAttribute('height',10+mo*44); $('mouth').setAttribute('y',212-mo*12);
+  $('mouth').setAttribute('width',40+mo*14); $('mouth').setAttribute('x',160-mo*7);
+  $('ant').setAttribute('r',18+Math.sin(t*8)*3);
+}
+
+function renderCaps(t){
+  const el=$('caps');let cur=null;
+  for(const c of T.caps) if(t>=c.s-0.05&&t<c.e) cur=c;
+  if(!cur){el.innerHTML='';return}
+  const sc=T.scenes; let y = t<sc[1]?1600 : 1400;
+  el.style.top=y+'px';
+  const p=eob(prog(t,cur.s-0.05,.16));
+  el.style.transform=`scale(${.75+.25*p})`;el.style.opacity=clamp(p*2);
+  el.innerHTML=cur.w.map(w=>{const on=t>=w[0]&&t<w[1]+0.08;return `<span class="w${on?' on':''}" style="transform:scale(${on?1.12:1}) translateY(${on?-6:0}px)">${w[2]}</span>`}).join(' ');
+  // keep up to 2 lines: shrink when long
+  const len=cur.w.map(w=>w[2]).join(' ').length; el.querySelectorAll('.w').forEach(s=>s.style.fontSize=(len>20?64:76)+'px');
+}
+
+window.renderAt=function(t){
+  const f=Math.round(t*T.fps); const sc=T.scenes;
+  const scene = t<sc[1]?1 : t<sc[2]?2 : t<sc[3]?3 : 4;
+  // background
+  const hue = scene===4? 'linear-gradient(160deg,#FF5C8A 0%,#7C5CFF 55%,#2b1b70 100%)' : scene===1? 'linear-gradient(160deg,#7C5CFF 0%,#4b2bd6 50%,#1b1340 100%)' : 'linear-gradient(160deg,#22D3EE 0%,#5b46e8 45%,#1b1340 100%)';
+  bg.style.background=hue;
+  blobs.forEach((b,i)=>{b.style.left=(540+Math.sin(t*.5+i*1.7)*420-300)+'px';b.style.top=(i*480+Math.cos(t*.4+i)*200-200)+'px'});
+  decos.forEach((d,i)=>{d.style.left=(rnd(i)*1000)+'px';d.style.top=(((rnd(i+9)*2000)-t*(40+i*12))%2000+2000)%2000+'px';d.style.transform=`rotate(${t*30*(i%2?1:-1)}deg)`});
+  // shake
+  let sx=0,sy=0; const sh=(s,d,a)=>{const p=prog(t,s,d); if(p>0&&p<1){const k=(1-p)*a; sx+=(rnd(f*3)-.5)*k; sy+=(rnd(f*7)-.5)*k}};
+  sh(T.stamp,.35,40); sh(T.ding,.3,24); sh(37.03,.3,28);
+  $('root').style.transform=`translate(${sx}px,${sy}px)`;
+
+  // ---------- scene 1
+  show($('s1'),scene===1);
+  if(scene===1){
+    const up=eo(prog(t,T.stamp,.3));
+    const k1=$('k1'),k2=$('k2');
+    { const p=eob(prog(t,0.44,.4)); k1.style.opacity=clamp(p*3); k1.style.transform=`translateY(${(1-p)*120-up*120}px) scale(${lerp(.6,1,p)})`; }
+    { const p=eob(prog(t,2.06,.4)); k2.style.opacity=clamp(p*3); k2.style.transform=`translateY(${(1-p)*120-up*90}px) scale(${lerp(.6,1,p)})`; }
+    ['q1','q2','q3'].forEach((id,i)=>{const p=eob(prog(t,2.8+i*.12,.35));const el=$(id);el.style.opacity=p>0?1:0;el.style.transform=`scale(${p}) rotate(${Math.sin(t*6+i)*14}deg) translateY(${-up*90}px)`});
+    const st=$('stamp'); const p=prog(t,T.stamp,.28);
+    st.style.opacity=p>0?1:0; st.style.transform=`scale(${p>0?lerp(2.2,1,eo(p)):0}) rotate(${-4+Math.sin(t*3)*1.5}deg)`;
+    $('k1').querySelector('.big').style.transform=`rotate(${Math.sin(t*3)*2}deg)`;
+  }
+  // ---------- scenes 2/3 (screen)
+  const sw=$('screenwrap'); show(sw,scene===2||scene===3);
+  if(scene===2||scene===3){
+    const enter=eob(prog(t,sc[1],.45)); $('screen').style.transform=`translateY(${(1-enter)*1400}px) rotate(${(1-enter)*8}deg)`;
+    const [s,fx,fy]=camAt(t);
+    // cam: scale around focus, keep focus at screen center-ish
+    const cx=480,cy=585; const tx=cx-fx*s, ty=cy-fy*s;
+    const txc=clamp(tx,960-960*s,0), tyc=clamp(ty,1170-1170*s,0);
+    $('cam').style.transform=`translate(${txc}px,${tyc}px) scale(${s})`;
+    $('rectime').textContent='00:'+String(Math.floor(t-sc[1])).padStart(2,'0');
+    $('rec').querySelector('i').style.opacity=(Math.floor(t*2)%2)?1:.25;
+    const chip=$('stepchip'); chip.textContent= t<20.4?'PASSO 1: DIGITE' : t<sc[2]?'PASSO 2: ENVIE' : 'RESULTADO';
+    const sent = t>=T.send;
+    show($('empty'),!sent); show($('inputbox'),true);
+    // typing
+    let n=0; for(const ct of T.typing) if(t>=ct) n++;
+    if(sent) n=0;
+    const typingStarted=t>=8.45;
+    $('itxt').innerHTML = n>0 ? prompt_html(n)+'<span class="caret" style="opacity:'+((Math.floor(t*3)%2)?1:0)+'"></span>' : (typingStarted&&!sent? '<span class="caret" style="opacity:'+((Math.floor(t*3)%2)?1:0)+'"></span><span class="ph">Pergunte alguma coisa</span>' : '<span class="ph">Pergunte alguma coisa</span>');
+    $('inputbox').style.borderColor = typingStarted&&!sent ? '#FFD23F' : 'transparent';
+    $('sendbtn').style.background = n>0? '#fff':'#676767';
+    if(t>=20.3&&t<20.75) $('sendbtn').style.transform=`scale(${1-0.25*Math.sin(prog(t,20.45,.25)*Math.PI)})`; else $('sendbtn').style.transform='';
+    // cursor path
+    const cur=$('cursor'); let cxp,cyp;
+    const ib=$('inputbox'); const ibTop=1170-44-ib.offsetHeight;
+    if(t<8.4){const p=eio(prog(t,6.8,1.4)); cxp=lerp(620,300,p); cyp=lerp(500,ibTop+60,p);}
+    else if(t<19.6){cxp=300; cyp=ibTop+60;}
+    else {const p=eio(prog(t,19.6,.8)); cxp=lerp(300,880,p); cyp=lerp(ibTop+60,1170-44-60,p);}
+    show(cur,scene===2&&t>6.4&&t<21.2); cur.style.left=cxp+'px'; cur.style.top=cyp+'px';
+    const rp=$('ripple'); let rs=-1; if(t>=8.4&&t<8.9) rs=prog(t,8.4,.5); if(t>=20.45&&t<20.95) rs=prog(t,20.45,.5);
+    show(rp,rs>=0); if(rs>=0){const r=20+rs*90; rp.style.width=rp.style.height=r*2+'px'; rp.style.left=(cxp-r+6)+'px'; rp.style.top=(cyp-r+6)+'px'; rp.style.opacity=1-rs}
+    // tip over variable
+    const tip=$('tip'); const tp=prog(t,10.25,.35); const tOut=prog(t,14.8,.25);
+    show(tip,scene===2&&tp>0&&tOut<1); tip.style.left='90px'; tip.style.top=(ibTop-100)+'px';
+    tip.style.transform=`scale(${eob(tp)*(1-tOut)}) rotate(${Math.sin(t*5)*2}deg)`; tip.style.transformOrigin='60px 100%';
+    // chat
+    show($('chat'),sent);
+    if(sent){
+      $('ubub').textContent=T.prompt;
+      const bp=eob(prog(t,T.send,.35)); $('ubub').style.transform=`translateY(${(1-bp)*300}px) scale(${lerp(.8,1,bp)})`; $('ubub').style.opacity=clamp(bp*2);
+      const thinking=t<T.think[1]; show($('ai'),t>=T.think[0]);
+      if(thinking){ $('aitxt').innerHTML='<div class="dots">'+[0,1,2].map(i=>`<span style="transform:translateY(${Math.sin(t*12-i)*8}px);opacity:${.5+.5*Math.sin(t*12-i)}"></span>`).join('')+'</div>'; }
+      else { const n2=Math.floor(AI_TOTAL*clamp((t-T.think[1])/(T.streamEnd-T.think[1]))); $('aitxt').innerHTML=aiHTML(n2)+(n2<AI_TOTAL?' <span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:#fff"></span>':''); }
+      // autoscroll
+      const ci=$('chatin'); const vis=1170-120-200; const over=Math.max(0,ci.offsetHeight-260-vis+40);
+      ci.style.transform=`translateY(${-over}px)`;
+      // highlight ideas after stream (zoom shot)
+      if(t>28.2){ ci.querySelectorAll('.idea').forEach((e,i)=>{const p=prog(t,28.3+i*.45,.3); e.style.borderColor=p>0?'#FFD23F':'#3a3a3a'; e.style.transform=`scale(${1+.04*Math.sin(p*Math.PI)})`;}); }
+      $('inputbox').style.minHeight='132px';
+    }
+    // pronto badge
+    const pr=$('pronto'); const pp=prog(t,T.ding,.4); const pOut=prog(t,27.9,.3);
+    show(pr,scene===3&&pp>0&&pOut<1); pr.style.transform=`scale(${eob(pp)*(1-pOut)}) rotate(${-3+Math.sin(t*4)*2}deg)`;
+    const fv=$('five'); const fp=prog(t,26.0,.4); show(fv,scene===3&&fp>0&&pOut<1); fv.style.transform=`scale(${eob(fp)*(1-pOut)})`;
+  }
+  // confetti (on ding)
+  confs.forEach((c,i)=>{const dt=t-T.ding; if(dt<0||dt>3||scene!==3){c.style.display='none';return}
+    c.style.display=''; const a=-Math.PI/2+(rnd(i)-.5)*2.4, v=900+rnd(i+50)*900; const x=540+Math.cos(a)*v*dt, y=620+Math.sin(a)*v*dt+900*dt*dt;
+    c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`rotate(${dt*500*(rnd(i+3)-.5)}deg) scaleX(${Math.cos(dt*12+i)})`;c.style.opacity=clamp(3-dt);});
+  // ---------- scene 4
+  show($('s4'),scene===4);
+  if(scene===4){
+    const e=t-sc[3];
+    { const p=eob(prog(t,32.5,.35)); const el=$('c1'); el.style.opacity=clamp(p*3); el.style.transform=`translateY(${(1-p)*100}px)`; }
+    { const p=eob(prog(t,34.55,.35)); const el=$('c2'); el.style.opacity=clamp(p*3); el.style.transform=`scale(${p}) rotate(${Math.sin(t*3)*2}deg)`; }
+    { const p=eob(prog(t,35.3,.35)); const el=$('c3'); el.style.opacity=clamp(p*3); el.style.transform=`translateY(${(1-p)*80}px)`; }
+    const cb=$('cbox'); const cpr=prog(t,36.3,.4); const cp=eob(cpr); cb.style.opacity=cpr>0?1:0; cb.style.transform=`translateY(${(1-cp)*600}px)`;
+    // comment typing
+    const full='EU QUERO 🙋'; const tp=prog(t,36.95,.45); const nn=Math.floor(tp*9)+(tp>=1?2:0);
+    $('ctxt').innerHTML= tp<=0? '<span class="ph">Adicione um comentário...</span>' : Array.from(full).slice(0,Math.min(nn,Array.from(full).length)).join('') + '<span class="caret" style="display:inline-block;width:3px;height:40px;background:#1b1340;vertical-align:-6px;margin-left:4px;opacity:'+((Math.floor(t*3)%2)?1:0)+'"></span>';
+    const ci=$('cinput'); const pulse=t>37.4?1+.05*Math.sin((t-37.4)*9):1; ci.style.transform=`scale(${pulse})`; ci.style.boxShadow=t>37.4?'0 0 0 6px #FFD23F':'none';
+    const h=$('heart'); const hp=prog(t,37.6,1.4); show(h,hp>0&&hp<1); h.style.left='820px'; h.style.top=(1180-hp*420)+'px'; h.style.opacity=1-hp; h.style.transform=`scale(${eob(clamp(hp*4))}) rotate(${Math.sin(hp*10)*15}deg)`;
+    const ar=$('arrow'); const ap=prog(t,37.0,.3); ar.style.opacity=ap; ar.style.transform=`translateY(${Math.abs(Math.sin(t*6))*30}px) scale(${eob(ap)})`;
+  }
+  renderMascot(t,f);
+  renderCaps(t);
+  // flash on cuts
+  let fl=0; for(const c of T.cuts){const d=t-c; if(d>=0&&d<.1) fl=Math.max(fl,(1-d/.1)*.7)}
+  $('flash').style.opacity=fl;
+  $('prog').style.width=(t/T.dur*1080)+'px';
+};
+window.init=function(data){T=data;};
+</script></body></html>
