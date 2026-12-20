@@ -185,6 +185,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .gallery__item { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--black); box-shadow: 0 14px 30px -18px rgba(0,0,0,.45); }
 .gallery__item--tall { grid-row: span 2; }
 .gallery__item--wide { grid-column: span 2; }
+@media (max-width: 640px) { .gallery__item--wide-mobile { grid-column: span 2; } }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity .5s; }
 .gallery__item::after { content: '+'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 3rem; color: var(--gold-light); background: rgba(10,10,10,.45); opacity: 0; transition: opacity .5s; }
 .gallery__item:hover img { transform: scale(1.08); }
