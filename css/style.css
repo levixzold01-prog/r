@@ -120,7 +120,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .hero__art { position: relative; display: flex; justify-content: center; align-items: center; }
 .emblem { width: min(440px, 100%); height: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); animation: float 7s ease-in-out infinite; }
 .emblem__spin { transform-origin: 200px 200px; animation: spin 40s linear infinite; }
-.pole { position: absolute; right: 2%; bottom: 4%; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 10px 20px rgba(0,0,0,.6)); }
+.pole { position: absolute; right: 2%; bottom: 4%; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 10px 20px rgba(0,0,0,.6)); transform: scale(.65); transform-origin: bottom right; }
 .pole__cap { width: 30px; height: 14px; border-radius: 7px; background: var(--gold-grad); }
 .pole__glass { width: 22px; height: 120px; border-radius: 4px; overflow: hidden; position: relative; background: #fff; box-shadow: inset -4px 0 8px rgba(0,0,0,.25), inset 4px 0 6px rgba(255,255,255,.6); }
 .pole__stripes { position: absolute; left: 0; right: 0; top: -60px; bottom: -60px; background: repeating-linear-gradient(-45deg, #b2141d 0 9px, #fff 9px 18px, #1d4fb3 18px 27px, #fff 27px 36px); animation: pole 3s linear infinite; }
@@ -320,7 +320,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
   .hero__content { order: 2; }
   .hero__art { order: 1; }
   .emblem { width: min(260px, 70vw); }
-  .pole { right: 8%; bottom: 0; transform: scale(.7); transform-origin: bottom; }
+  .pole { right: 8%; bottom: 0; transform: scale(.45); transform-origin: bottom right; }
   .hero .kicker { justify-content: center; }
   .hero__lead { margin-inline: auto; }
   .hero__actions { justify-content: center; }
