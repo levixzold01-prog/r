@@ -123,7 +123,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .pole { position: absolute; right: 2%; bottom: 4%; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 10px 20px rgba(0,0,0,.6)); }
 .pole__cap { width: 30px; height: 14px; border-radius: 7px; background: var(--gold-grad); }
 .pole__glass { width: 22px; height: 120px; border-radius: 4px; overflow: hidden; position: relative; background: #fff; box-shadow: inset -4px 0 8px rgba(0,0,0,.25), inset 4px 0 6px rgba(255,255,255,.6); }
-.pole__stripes { position: absolute; left: 0; right: 0; top: -60px; bottom: -60px; background: repeating-linear-gradient(-45deg, #b2141d 0 9px, #fff 9px 18px, #c9a24d 18px 27px, #fff 27px 36px); animation: pole 3s linear infinite; }
+.pole__stripes { position: absolute; left: 0; right: 0; top: -60px; bottom: -60px; background: repeating-linear-gradient(-45deg, #b2141d 0 9px, #fff 9px 18px, #1d4fb3 18px 27px, #fff 27px 36px); animation: pole 3s linear infinite; }
 
 .scroll-hint { position: absolute; left: 50%; bottom: 1.8rem; width: 26px; height: 42px; border: 1.5px solid rgba(255,255,255,.35); border-radius: 14px; transform: translateX(-50%); }
 .scroll-hint span { position: absolute; left: 50%; top: 8px; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: var(--gold); animation: wheel 2s var(--ease) infinite; }
