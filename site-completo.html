@@ -241,8 +241,22 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 
 .location__addr { display: flex; gap: .8rem; font-style: normal; font-size: 1.05rem; margin-bottom: 1.5rem; color: var(--text); }
 .location__addr .ico { margin-top: .2rem; width: 1.4em; height: 1.4em; }
-.map { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #ece7dc, #ddd5c4); margin-bottom: 1.5rem; box-shadow: 0 24px 48px -24px rgba(0,0,0,.35); border: 1px solid rgba(0,0,0,.06); }
-.map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); }
+.map-card { position: relative; display: grid; place-items: start center; padding-top: 9%; aspect-ratio: 16 / 10; min-height: 260px; margin-bottom: 1.5rem; border-radius: var(--radius); overflow: hidden; background: #111; border: 1px solid var(--line-dark); box-shadow: 0 24px 48px -24px rgba(0,0,0,.45); isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s; }
+.map-card:hover { transform: translateY(-4px); box-shadow: 0 30px 56px -24px rgba(0,0,0,.55); }
+.map-card__streets { position: absolute; inset: -20%; z-index: -1; transform: rotate(-12deg);
+  background:
+    linear-gradient(90deg, transparent 47%, rgba(201,162,77,.55) 47% 53%, transparent 53%) 0 0 / 100% 100%,
+    repeating-linear-gradient(0deg, transparent 0 58px, rgba(255,255,255,.08) 58px 62px),
+    repeating-linear-gradient(90deg, transparent 0 84px, rgba(255,255,255,.08) 84px 88px),
+    radial-gradient(circle at 50% 45%, #1f1b13, #0c0c0c 70%); }
+.map-card__pin { width: 54px; height: 54px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--gold-grad); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0,0,0,.5); animation: bob 2.4s ease-in-out infinite; }
+.map-card__pin svg { width: 24px; height: 24px; transform: rotate(45deg); fill: none; stroke: var(--black); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.map-card__pin::after { content: ''; position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 2px solid var(--gold); animation: ring 2.4s var(--ease) infinite; }
+.map-card__label { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .1rem; padding: .9rem 1.1rem; border-radius: 12px; background: rgba(10,10,10,.85); backdrop-filter: blur(6px); color: var(--white); text-align: left; }
+.map-card__label strong { font-family: var(--serif); font-size: 1.25rem; }
+.map-card__label small { color: var(--muted-dark); font-size: .85rem; }
+.map-card__label em { font-style: normal; color: var(--gold-light); font-size: .85rem; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; margin-top: .3rem; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
 /* ---------- CTA final ---------- */
 .cta { background: var(--black); color: var(--white); text-align: center; padding: clamp(5rem, 10vw, 7.5rem) 0; position: relative; overflow: hidden; border-top: 1px solid var(--line-dark); }
@@ -642,10 +656,15 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
             <svg class="ico ico--gold"><use href="#i-pin"/></svg>
             <span>Rua Cloris Miranda, nº 198 – Centro<br>Bacabal – MA, CEP 65700-000</span>
           </address>
-          <div class="map">
-            <iframe title="Mapa: Barbearia Damata em Bacabal - MA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Barbearia+Damata,+Rua+Cloris+Miranda,+198,+Centro,+Bacabal+-+MA,+65700-000&amp;output=embed"></iframe>
-          </div>
+          <a class="map-card" href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia+Damata,+Rua+Cloris+Miranda,+198,+Centro,+Bacabal+-+MA" target="_blank" rel="noopener" aria-label="Abrir a localização da Barbearia Damata no Google Maps">
+            <span class="map-card__streets" aria-hidden="true"></span>
+            <span class="map-card__pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
+            <span class="map-card__label">
+              <strong>Barbearia Damata</strong>
+              <small>Rua Cloris Miranda, 198 · Centro</small>
+              <em>Abrir no Google Maps <svg class="ico"><use href="#i-arrow"/></svg></em>
+            </span>
+          </a>
           <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbearia+Damata,+Rua+Cloris+Miranda,+198,+Centro,+Bacabal+-+MA" class="btn btn--outline-dark" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg> Traçar rota</a>
         </div>
       </div>
