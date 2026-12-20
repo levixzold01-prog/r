@@ -186,7 +186,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .service:hover .service__icon { background: var(--gold-grad); color: var(--black); transform: rotate(-8deg) scale(1.05); }
 .service h3 { color: var(--white); margin-bottom: .6rem; position: relative; }
 .service p { font-size: .93rem; position: relative; }
-.service__price { margin-top: auto; padding-top: 1.2rem; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--gold-light) !important; }
+.service .service__price { margin-top: auto; padding-top: 1.2rem; font-family: var(--serif); font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--gold-light) !important; }
 .service--cta { background: var(--gold-grad); color: var(--black); border: 0; }
 .service--cta h3, .service--cta p { color: var(--black) !important; }
 .service--cta .service__icon { border-color: rgba(0,0,0,.25); color: var(--black); }
@@ -771,10 +771,10 @@ window.DAMATA_CONFIG = {
    * Vazio = o preço não aparece no cartão do serviço.
    */
   precos: {
-    degrade: "",
+    degrade: "R$ 25",
     infantil: "",
-    personalizado: "",
-    militar: "",
+    personalizado: "R$ 25",
+    militar: "R$ 25",
     barba: "",
     coloracao: "",
     tratamento: ""

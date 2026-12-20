@@ -41,10 +41,10 @@ window.DAMATA_CONFIG = {
    * Vazio = o preço não aparece no cartão do serviço.
    */
   precos: {
-    degrade: "",
+    degrade: "R$ 25",
     infantil: "",
-    personalizado: "",
-    militar: "",
+    personalizado: "R$ 25",
+    militar: "R$ 25",
     barba: "",
     coloracao: "",
     tratamento: ""
