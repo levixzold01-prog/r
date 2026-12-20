@@ -3,181 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Barbearia Damata · Bacabal - MA</title>
-  <meta name="description" content="Barbearia Damata em Bacabal - MA. Cortes, degradê, barba na navalha, coloração e tratamento capilar. Nota 4,9 no Google.">
+  <title>Barbearia Damata · Bacabal - MA | Cortes, degradê e barba</title>
+  <meta name="description" content="Barbearia Damata no Centro de Bacabal - MA. Degradê, cortes infantis, personalizados e militares, barba, coloração e tratamentos capilares. Nota 4,9 no Google. Agende pelo WhatsApp.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Barbearia Damata · Bacabal - MA">
+  <meta property="og:description" content="Corte de respeito, barba alinhada. Nota 4,9 no Google com 96 avaliações.">
+  <meta property="og:image" content="images/entrada.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!--
-    PERSONALIZE: troque o número abaixo (formato internacional, só dígitos)
-    em todos os links "tel:" e "wa.me". Ex.: 5599991234567
-  -->
-  <header class="topbar">
-    <div class="container topbar__inner">
-      <a href="#inicio" class="logo">DAMATA<span>barbearia</span></a>
-      <nav class="nav" id="nav">
-        <a href="#servicos">Serviços</a>
+
+  <!-- Ícones (sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5dc94"/><stop offset=".5" stop-color="#c9a24d"/><stop offset="1" stop-color="#8c6b27"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+    <symbol id="i-clipper" viewBox="0 0 24 24"><rect x="7" y="8" width="10" height="14" rx="3"/><path d="M7 4h10v4H7zM9 4V2M12 4V2M15 4V2M10 13h4M10 16h4"/></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M8.8 15.2c.9 1.2 2 1.8 3.2 1.8s2.3-.6 3.2-1.8M9.5 11.5h.01M14.5 11.5h.01M12 5c0-1.5 1-2.5 2.5-2.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8zM19 14l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M12 7.5l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 24 24"><path d="M3 21 15.5 8.5M13 6l5-4 4 4-4 5z"/><path d="M15.5 8.5 13 6M3 21l3-1M8 16l2 2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l9-9"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-mustache" viewBox="0 0 64 24"><path fill="currentColor" stroke="none" d="M32 9c-3-5-9-7-14-5S10 12 3 10C1 9 0 7 1 5c-2 6 1 13 9 15 7 2 14-1 18-5 2-2 3-3 4-3s2 1 4 3c4 4 11 7 18 5 8-2 11-9 9-15 1 2 0 4-2 5-7 2-10-4-15-6S35 4 32 9z"/></symbol>
+  </svg>
+
+  <!-- Cabeçalho -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Barbearia Damata — início">
+        <svg class="brand__mark"><use href="#i-mustache"/></svg>
+        <span class="brand__text"><small>Barbearia</small>Damata</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Menu principal">
         <a href="#sobre">Sobre</a>
-        <a href="#fotos">Fotos</a>
-        <a href="#local">Localização</a>
-        <a href="https://wa.me/5599999999999" class="btn btn--small" target="_blank" rel="noopener">Agendar</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#horarios">Horários</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#" class="btn btn--gold btn--sm" data-agendar target="_blank" rel="noopener">Agendar</a>
       </nav>
-      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"></div>
       <div class="container hero__inner">
-        <p class="eyebrow">Centro · Bacabal - MA</p>
-        <h1>Barbearia <em>Damata</em></h1>
-        <p class="hero__lead">Corte na tesoura ou na navalha, degradê, barba bem feita e aquele cuidado de barbearia clássica.</p>
-        <div class="rating" aria-label="Nota 4,9 de 5 no Google, 96 avaliações">
-          <span class="stars" aria-hidden="true">★★★★★</span>
-          <strong>4,9</strong>
-          <span class="muted">· 96 avaliações no Google</span>
+        <div class="hero__content">
+          <p class="kicker anim-in" style="--d:.1s">Centro · Bacabal – MA</p>
+          <h1 class="anim-in" style="--d:.25s">Estilo de respeito,<br><span class="gold-text">do corte à barba.</span></h1>
+          <p class="hero__lead anim-in" style="--d:.4s">Degradê no capricho, barba alinhada na navalha e atendimento de quem leva o ofício a sério. Bem-vindo à Barbearia Damata.</p>
+          <div class="hero__actions anim-in" style="--d:.55s">
+            <a href="#" class="btn btn--gold btn--lg" data-agendar target="_blank" rel="noopener">
+              <svg class="ico"><use href="#i-whats"/></svg> Agendar pelo WhatsApp
+            </a>
+            <a href="#servicos" class="btn btn--outline btn--lg">Ver serviços</a>
+          </div>
+          <a class="hero__rating anim-in" style="--d:.7s" href="#avaliacoes">
+            <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <span><strong>4,9</strong> no Google · 96 avaliações</span>
+          </a>
         </div>
-        <div class="hero__actions">
-          <a href="https://wa.me/5599999999999" class="btn" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-          <a href="tel:+5599999999999" class="btn btn--ghost">Ligar</a>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="servicos">
-      <div class="container">
-        <p class="eyebrow">O que fazemos</p>
-        <h2>Serviços</h2>
-
-        <div class="cards">
-          <article class="card">
-            <h3>Cortes</h3>
-            <ul>
-              <li>Corte de cabelo</li>
-              <li>Corte em degradê</li>
-              <li>Corte com tesoura</li>
-              <li>Corte com navalha</li>
-              <li>Corte personalizado</li>
-              <li>Corte de cabelo longo</li>
-              <li>Corte militar e militar reto</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Barba</h3>
-            <ul>
-              <li>Barba</li>
-              <li>Barba com navalha</li>
-              <li>Aparar a barba</li>
-              <li>Manutenção de barba</li>
-              <li>Tingimento de barba</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Cabelo &amp; cuidados</h3>
-            <ul>
-              <li>Coloração de cabelo</li>
-              <li>Tratamento capilar</li>
-              <li>Raspar a cabeça</li>
-              <li>Raspar o cabelo</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Infantil</h3>
-            <ul>
-              <li>Cortes infantis</li>
-              <li>Atendimento para crianças</li>
-            </ul>
-          </article>
+        <!-- Ilustração: emblema -->
+        <div class="hero__art anim-in" style="--d:.35s" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="emblem">
+            <defs>
+              <path id="ring" d="M200,200 m-158,0 a158,158 0 1,1 316,0 a158,158 0 1,1 -316,0"/>
+              <radialGradient id="emb-bg" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#1d1a14"/><stop offset="1" stop-color="#0a0a0a"/></radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="196" fill="none" stroke="url(#gold)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="186" fill="none" stroke="url(#gold)" stroke-width="1" stroke-dasharray="1 7" opacity=".7"/>
+            <g class="emblem__spin">
+              <text fill="url(#gold)" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="7.2">
+                <textPath href="#ring">BARBEARIA DAMATA ✦ CORTE ✦ BARBA ✦ ESTILO ✦ BACABAL · MA ✦</textPath>
+              </text>
+            </g>
+            <circle cx="200" cy="200" r="132" fill="url(#emb-bg)" stroke="url(#gold)" stroke-width="2"/>
+            <!-- tesoura cruzada com navalha -->
+            <g stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".2">
+              <path d="M120 120 280 280M280 120 120 280"/>
+              <circle cx="110" cy="110" r="14"/><circle cx="290" cy="110" r="14"/>
+              <path d="M268 280l22 12 8-8-12-22z"/><path d="M132 280l-22 12-8-8 12-22z"/>
+            </g>
+            <text x="200" y="170" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="14" letter-spacing="8" font-weight="600">BARBEARIA</text>
+            <text x="200" y="222" text-anchor="middle" fill="url(#gold)" font-family="Cormorant Garamond, serif" font-size="58" font-weight="700" letter-spacing="2">DAMATA</text>
+            <use href="#i-mustache" x="160" y="232" width="80" height="30" fill="url(#gold)" style="color:#c9a24d"/>
+            <g style="color:#d9b45e">
+              <use href="#i-star" x="150" y="268" width="14" height="14"/><use href="#i-star" x="168" y="268" width="14" height="14"/><use href="#i-star" x="186" y="266" width="18" height="18"/><use href="#i-star" x="208" y="268" width="14" height="14"/><use href="#i-star" x="226" y="268" width="14" height="14"/>
+            </g>
+          </svg>
+          <!-- poste de barbeiro -->
+          <div class="pole" aria-hidden="true"><span class="pole__cap"></span><span class="pole__glass"><span class="pole__stripes"></span></span><span class="pole__cap"></span></div>
         </div>
       </div>
+      <a href="#sobre" class="scroll-hint" aria-label="Rolar para baixo"><span></span></a>
     </section>
 
-    <section class="section section--dark" id="sobre">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">A casa</p>
-          <h2>Barbearia vintage, atendimento de bar</h2>
-          <p>Na Damata, o corte é feito sem pressa: navalha afiada, toalha quente e conversa boa. Um ambiente de barbearia vintage com clima de bar, pra você sair renovado.</p>
-        </div>
-        <ul class="highlights">
-          <li><strong>4,9</strong><span>nota no Google</span></li>
-          <li><strong>96</strong><span>avaliações</span></li>
-          <li><strong>21</strong><span>serviços</span></li>
-        </ul>
+    <!-- Faixa -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Degradê</span><i>✦</i><span>Barba na navalha</span><i>✦</i><span>Corte personalizado</span><i>✦</i><span>Corte militar</span><i>✦</i><span>Cortes infantis</span><i>✦</i><span>Coloração</span><i>✦</i><span>Tratamento capilar</span><i>✦</i>
+        <span>Degradê</span><i>✦</i><span>Barba na navalha</span><i>✦</i><span>Corte personalizado</span><i>✦</i><span>Corte militar</span><i>✦</i><span>Cortes infantis</span><i>✦</i><span>Coloração</span><i>✦</i><span>Tratamento capilar</span><i>✦</i>
       </div>
-    </section>
+    </div>
 
-    <section class="section" id="fotos">
-      <div class="container">
-        <p class="eyebrow">Por dentro e por fora</p>
-        <h2>Fotos</h2>
-        <!-- PERSONALIZE: estas fotos são miniaturas; troque por versões em tamanho original para ficarem mais nítidas. -->
-        <div class="gallery">
-          <figure><img src="images/entrada.jpg" alt="Entrada da Barbearia Damata com o barbeiro na porta" loading="lazy" width="165" height="220"></figure>
-          <figure><img src="images/interior.jpg" alt="Barbeiro atendendo cliente no salão" loading="lazy" width="165" height="220"></figure>
-          <figure><img src="images/parede-logo.jpg" alt="Parede de tijolos com o letreiro Barbearia Damata" loading="lazy" width="165" height="220"></figure>
-          <figure><img src="images/fachada-antiga.jpg" alt="Fachada da barbearia com o letreiro" loading="lazy" width="165" height="220"></figure>
-          <figure><img src="images/fachada-rua.jpg" alt="Vista da rua com a fachada da barbearia" loading="lazy" width="147" height="105"></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="local">
-      <div class="container split">
-        <div>
-          <p class="eyebrow">Venha nos visitar</p>
-          <h2>Localização</h2>
-          <address>
-            R. Cloris Miranda - Centro<br>
-            Bacabal - MA, 65700-000
-          </address>
-          <!-- PERSONALIZE: coloque aqui o horário completo de funcionamento. -->
-          <p class="muted">Consulte o horário de hoje pelo WhatsApp ou no Google.</p>
-          <div class="hero__actions">
-            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbearia+Damata+R.+Cloris+Miranda+Bacabal+MA" class="btn" target="_blank" rel="noopener">Como chegar</a>
-            <a href="tel:+5599999999999" class="btn btn--ghost btn--ghost-dark">Ligar</a>
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+      <div class="container about">
+        <div class="about__media reveal">
+          <img src="images/parede-logo.jpg" alt="Parede de tijolos com o letreiro da Barbearia Damata" width="165" height="220" loading="lazy">
+          <div class="about__badge">
+            <strong>4,9</strong>
+            <span class="stars stars--sm" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <small>96 avaliações no Google</small>
           </div>
         </div>
-        <div class="map">
-          <iframe
-            title="Mapa: Barbearia Damata"
-            src="https://www.google.com/maps?q=Barbearia+Damata,+R.+Cloris+Miranda,+Centro,+Bacabal+-+MA&amp;output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="about__text reveal">
+          <p class="kicker">A barbearia</p>
+          <h2>Tradição de barbearia,<br><span class="gold-text">acabamento de primeira.</span></h2>
+          <p>A Barbearia Damata é o ponto de encontro de quem gosta de sair com o visual em dia. No coração de Bacabal, unimos a técnica da barbearia clássica às tendências de hoje — do degradê bem esfumado à barba desenhada na navalha.</p>
+          <p>Aqui cada cliente é atendido com calma e atenção aos detalhes, em um ambiente confortável, com cara de barbearia de verdade.</p>
+          <ul class="checks">
+            <li>Atendimento personalizado para o seu estilo</li>
+            <li>Navalha, tesoura e máquina com precisão</li>
+            <li>Para homens e crianças</li>
+          </ul>
+          <a href="#" class="btn btn--gold" data-agendar target="_blank" rel="noopener">Quero agendar <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="section section--dark" id="servicos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Serviços</p>
+          <h2>Do clássico ao <span class="gold-text">moderno</span></h2>
+          <p>Escolha o seu serviço e garanta seu horário pelo WhatsApp.</p>
+        </header>
+
+        <div class="services">
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-clipper"/></svg></div>
+            <h3>Corte em degradê</h3>
+            <p>Fade baixo, médio ou alto, com transição suave e acabamento impecável.</p>
+            <p class="service__price" data-preco="degrade"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-sparkle"/></svg></div>
+            <h3>Corte personalizado</h3>
+            <p>Um corte pensado para o seu rosto, seu cabelo e o seu estilo.</p>
+            <p class="service__price" data-preco="personalizado"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-shield"/></svg></div>
+            <h3>Corte militar</h3>
+            <p>Militar e militar reto: prático, alinhado e dentro do padrão.</p>
+            <p class="service__price" data-preco="militar"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-child"/></svg></div>
+            <h3>Cortes infantis</h3>
+            <p>Paciência e carinho para deixar a molecada no estilo.</p>
+            <p class="service__price" data-preco="infantil"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-razor"/></svg></div>
+            <h3>Barba</h3>
+            <p>Barba na navalha, aparo, desenho e manutenção com toalha quente.</p>
+            <p class="service__price" data-preco="barba"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-drop"/></svg></div>
+            <h3>Coloração</h3>
+            <p>Coloração de cabelo e tingimento de barba com aspecto natural.</p>
+            <p class="service__price" data-preco="coloracao"></p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon"><svg><use href="#i-leaf"/></svg></div>
+            <h3>Tratamentos capilares</h3>
+            <p>Cuidados para fortalecer, hidratar e dar vida aos fios.</p>
+            <p class="service__price" data-preco="tratamento"></p>
+          </article>
+          <article class="service service--cta reveal">
+            <div class="service__icon"><svg><use href="#i-scissors"/></svg></div>
+            <h3>Pronto para o próximo corte?</h3>
+            <p>Chame no WhatsApp e reserve o seu horário.</p>
+            <a href="#" class="btn btn--dark" data-agendar target="_blank" rel="noopener"><svg class="ico"><use href="#i-whats"/></svg> Agendar agora</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Galeria</p>
+          <h2>Conheça <span class="gold-text">a casa</span></h2>
+          <p>Mais fotos e trabalhos recentes no nosso Instagram.</p>
+        </header>
+        <!-- Para adicionar fotos: copie a imagem para /images e duplique um <button class="gallery__item">. -->
+        <div class="gallery">
+          <button class="gallery__item gallery__item--tall reveal" data-full="images/entrada.jpg"><img src="images/entrada.jpg" alt="Fachada da Barbearia Damata com o barbeiro na porta" loading="lazy"></button>
+          <button class="gallery__item reveal" data-full="images/interior.jpg"><img src="images/interior.jpg" alt="Barbeiro atendendo um cliente no salão" loading="lazy"></button>
+          <button class="gallery__item reveal" data-full="images/parede-logo.jpg"><img src="images/parede-logo.jpg" alt="Letreiro da Barbearia Damata na parede de tijolos" loading="lazy"></button>
+          <button class="gallery__item reveal" data-full="images/fachada-antiga.jpg"><img src="images/fachada-antiga.jpg" alt="Fachada com o letreiro da barbearia" loading="lazy"></button>
+          <button class="gallery__item reveal" data-full="images/fachada-rua.jpg"><img src="images/fachada-rua.jpg" alt="Vista da rua com a barbearia" loading="lazy"></button>
+        </div>
+        <div class="center reveal">
+          <a href="https://www.instagram.com/barbeariadamata/" class="btn btn--outline-dark" data-instagram target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg> Ver mais no Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section class="section section--dark" id="avaliacoes">
+      <div class="container">
+        <div class="rating-hero reveal">
+          <div class="rating-hero__score">
+            <span class="rating-hero__num" data-count="4.9">4,9</span>
+            <span class="stars stars--lg" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <p><strong>96 avaliações</strong> no Google</p>
+          </div>
+          <div class="rating-hero__text">
+            <p class="kicker">Avaliações</p>
+            <h2>Quem senta na cadeira, <span class="gold-text">aprova.</span></h2>
+            <p>Nota 4,9 de 5 no Google. A melhor propaganda da Damata é o cliente satisfeito saindo pela porta.</p>
+            <div class="btn-row">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Barbearia+Damata+Bacabal+MA" class="btn btn--outline" target="_blank" rel="noopener">Ver avaliações no Google</a>
+              <a href="#" class="btn btn--gold" data-agendar target="_blank" rel="noopener">Agendar meu horário</a>
+            </div>
+          </div>
+        </div>
+        <!-- Preenchido a partir de js/config.js (depoimentos). Fica oculto enquanto a lista estiver vazia. -->
+        <div class="testimonials" id="depoimentos" hidden></div>
+      </div>
+    </section>
+
+    <!-- Horários + Localização -->
+    <section class="section" id="horarios">
+      <div class="container visit">
+        <div class="hours reveal">
+          <p class="kicker">Horários</p>
+          <h2>Funcionamento</h2>
+          <p class="status" id="status" hidden></p>
+          <ul class="hours__list" id="hours"></ul>
+          <p class="hours__note" id="hours-note" hidden>Horários em atualização. Confirme pelo WhatsApp ou Instagram antes de vir.</p>
+        </div>
+
+        <div class="location reveal" id="localizacao">
+          <p class="kicker">Localização</p>
+          <h2>Onde estamos</h2>
+          <address class="location__addr">
+            <svg class="ico ico--gold"><use href="#i-pin"/></svg>
+            <span>Rua Cloris Miranda, Centro<br>Bacabal – MA, CEP 65700-000</span>
+          </address>
+          <div class="map">
+            <iframe title="Mapa: Barbearia Damata em Bacabal - MA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Barbearia+Damata,+Rua+Cloris+Miranda,+Centro,+Bacabal+-+MA,+65700-000&amp;output=embed"></iframe>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Barbearia+Damata,+Rua+Cloris+Miranda,+Centro,+Bacabal+-+MA" class="btn btn--outline-dark" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg> Traçar rota</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="cta">
+      <div class="container cta__inner reveal">
+        <svg class="cta__mark" aria-hidden="true"><use href="#i-mustache"/></svg>
+        <h2>Seu próximo corte<br><span class="gold-text">começa com uma mensagem.</span></h2>
+        <p>Agende pelo WhatsApp em poucos segundos e chegue na hora certa, sem espera.</p>
+        <div class="btn-row btn-row--center">
+          <a href="#" class="btn btn--gold btn--lg" data-agendar target="_blank" rel="noopener"><svg class="ico"><use href="#i-whats"/></svg> Agendar pelo WhatsApp</a>
+          <a href="https://www.instagram.com/barbeariadamata/" class="btn btn--outline btn--lg" data-instagram target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg> @barbeariadamata</a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Rodapé -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <span class="logo">DAMATA<span>barbearia</span></span>
-      <span class="muted">R. Cloris Miranda - Centro, Bacabal - MA</span>
-      <span class="muted">© <span id="year"></span> Barbearia Damata</span>
+    <div class="container footer__grid">
+      <div>
+        <a href="#inicio" class="brand">
+          <svg class="brand__mark"><use href="#i-mustache"/></svg>
+          <span class="brand__text"><small>Barbearia</small>Damata</span>
+        </a>
+        <p class="footer__tag">Corte, barba e estilo no Centro de Bacabal.</p>
+        <a href="https://www.instagram.com/barbeariadamata/" class="social" data-instagram target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul class="footer__list">
+          <li data-contato-tel hidden><svg class="ico"><use href="#i-phone"/></svg> <a href="#" data-tel></a></li>
+          <li data-contato-whats hidden><svg class="ico"><use href="#i-whats"/></svg> <a href="#" data-agendar target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><svg class="ico"><use href="#i-insta"/></svg> <a href="https://www.instagram.com/barbeariadamata/" data-instagram target="_blank" rel="noopener">@barbeariadamata</a></li>
+          <li><svg class="ico"><use href="#i-pin"/></svg> <span>Rua Cloris Miranda, Centro<br>Bacabal – MA, 65700-000</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul class="footer__list footer__list--links">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#horarios">Horários</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Barbearia Damata. Todos os direitos reservados.</span>
     </div>
   </footer>
 
-  <a href="https://wa.me/5599999999999" class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-  </a>
+  <!-- Barra fixa no celular -->
+  <div class="mobile-cta">
+    <a href="#" class="btn btn--gold" data-agendar target="_blank" rel="noopener"><svg class="ico"><use href="#i-whats"/></svg> Agendar horário</a>
+    <a href="https://www.instagram.com/barbeariadamata/" class="mobile-cta__ig" data-instagram target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-insta"/></svg></a>
+  </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.getElementById('nav');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open);
-    });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-    }));
-  </script>
+  <!-- Botão flutuante WhatsApp (desktop) -->
+  <a href="#" class="fab" data-agendar target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#i-whats"/></svg></a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <img alt="">
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,58 @@
+/*
+ * ==========================================================
+ *  CONFIGURAÇÃO DO SITE — BARBEARIA DAMATA
+ *  Preencha os campos abaixo. Tudo o que ficar vazio ("")
+ *  é tratado pelo site automaticamente (oculto ou "a confirmar").
+ * ==========================================================
+ */
+window.DAMATA_CONFIG = {
+  // WhatsApp com DDI + DDD + número, só dígitos. Ex.: "5599991234567"
+  // Enquanto estiver vazio, os botões de agendamento levam ao Instagram.
+  whatsapp: "",
+
+  // Telefone como deve aparecer no site. Ex.: "(99) 99123-4567"
+  telefone: "",
+
+  // Mensagem que já vem escrita ao abrir o WhatsApp
+  mensagemWhatsapp: "Olá! Vim pelo site e gostaria de agendar um horário na Barbearia Damata.",
+
+  instagram: "https://www.instagram.com/barbeariadamata/",
+
+  /*
+   * HORÁRIOS DE FUNCIONAMENTO
+   * periodos: lista de intervalos ["abre", "fecha"] no formato 24h.
+   *   Ex. com pausa para almoço: [["08:00", "12:00"], ["14:00", "19:00"]]
+   * fechado: true  → o dia aparece como "Fechado".
+   * Deixe periodos: [] para mostrar "A confirmar".
+   */
+  horarios: [
+    { dia: "Segunda-feira", periodos: [], fechado: false },
+    { dia: "Terça-feira",   periodos: [], fechado: false },
+    { dia: "Quarta-feira",  periodos: [], fechado: false },
+    { dia: "Quinta-feira",  periodos: [], fechado: false },
+    { dia: "Sexta-feira",   periodos: [], fechado: false },
+    { dia: "Sábado",        periodos: [], fechado: false },
+    { dia: "Domingo",       periodos: [], fechado: false }
+  ],
+
+  /*
+   * PREÇOS — Ex.: "R$ 30" ou "a partir de R$ 25".
+   * Vazio = o preço não aparece no cartão do serviço.
+   */
+  precos: {
+    degrade: "",
+    infantil: "",
+    personalizado: "",
+    militar: "",
+    barba: "",
+    coloracao: "",
+    tratamento: ""
+  },
+
+  /*
+   * DEPOIMENTOS REAIS DE CLIENTES
+   * Ex.: { nome: "Nome do cliente", texto: "O que ele disse", estrelas: 5 }
+   * Enquanto a lista estiver vazia, a seção mostra só a nota do Google.
+   */
+  depoimentos: []
+};
