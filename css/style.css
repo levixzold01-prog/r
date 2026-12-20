@@ -264,6 +264,19 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .lightbox.is-open img { transform: scale(1); }
 .lightbox__close { position: absolute; top: 1rem; right: 1.2rem; font-size: 2.4rem; line-height: 1; color: var(--white); width: 48px; height: 48px; }
 
+/* ---------- Escolha do WhatsApp ---------- */
+.wa-modal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 1.5rem; background: rgba(5,5,5,.8); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.wa-modal.is-open { opacity: 1; }
+.wa-modal__box { position: relative; width: min(380px, 100%); background: var(--black); color: var(--white); border: 1px solid var(--line-dark); border-radius: calc(var(--radius) + 4px); padding: 2.2rem 1.8rem 1.8rem; text-align: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); transform: translateY(20px) scale(.97); transition: transform .4s var(--ease); }
+.wa-modal.is-open .wa-modal__box { transform: none; }
+.wa-modal__mark { width: 64px; height: 24px; color: var(--gold); margin-bottom: .8rem; }
+.wa-modal h3 { font-size: 1.9rem; margin-bottom: .3rem; }
+.wa-modal p { color: var(--muted-dark); margin-bottom: 1.4rem; font-size: .95rem; }
+.wa-modal__options { display: grid; gap: .7rem; }
+.wa-modal__options .btn { width: 100%; font-size: 1.05rem; }
+.wa-modal__close { position: absolute; top: .6rem; right: .8rem; width: 40px; height: 40px; font-size: 1.8rem; line-height: 1; color: var(--muted-dark); }
+.wa-modal__close:hover { color: var(--white); }
+
 /* ---------- Revelar ao rolar ---------- */
 .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.is-visible { opacity: 1; transform: none; }

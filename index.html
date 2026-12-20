@@ -315,7 +315,7 @@
         <h4>Contato</h4>
         <ul class="footer__list">
           <li data-contato-tel hidden><svg class="ico"><use href="#i-phone"/></svg> <a href="#" data-tel></a></li>
-          <li data-contato-whats hidden><svg class="ico"><use href="#i-whats"/></svg> <a href="#" data-agendar target="_blank" rel="noopener">WhatsApp</a></li>
+          <li data-contato-whats hidden><svg class="ico"><use href="#i-whats"/></svg> <span></span></li>
           <li><svg class="ico"><use href="#i-insta"/></svg> <a href="https://www.instagram.com/barbeariadamata/" data-instagram target="_blank" rel="noopener">@barbeariadamata</a></li>
           <li><svg class="ico"><use href="#i-pin"/></svg> <span>Rua Cloris Miranda, Centro<br>Bacabal – MA, 65700-000</span></li>
         </ul>
@@ -344,6 +344,17 @@
 
   <!-- Botão flutuante WhatsApp (desktop) -->
   <a href="#" class="fab" data-agendar target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#i-whats"/></svg></a>
+
+  <!-- Escolha do WhatsApp -->
+  <div class="wa-modal" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-title" hidden>
+    <div class="wa-modal__box">
+      <button class="wa-modal__close" aria-label="Fechar">×</button>
+      <svg class="wa-modal__mark" aria-hidden="true"><use href="#i-mustache"/></svg>
+      <h3 id="wa-title">Agende seu horário</h3>
+      <p>Escolha um dos nossos WhatsApp:</p>
+      <div class="wa-modal__options" id="wa-options"></div>
+    </div>
+  </div>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>

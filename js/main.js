@@ -6,14 +6,40 @@
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
 
   /* ---------- Links de agendamento / contato ---------- */
-  var whats = (C.whatsapp || '').replace(/\D/g, '');
   var insta = C.instagram || 'https://www.instagram.com/barbeariadamata/';
-  var agendarUrl = whats
-    ? 'https://wa.me/' + whats + '?text=' + encodeURIComponent(C.mensagemWhatsapp || '')
-    : insta; // sem número: leva ao Instagram
+  var numeros = [].concat(C.whatsapp || []).map(function (n) { return String(n).replace(/\D/g, ''); }).filter(Boolean);
+  var waLink = function (n) { return 'https://wa.me/' + n + '?text=' + encodeURIComponent(C.mensagemWhatsapp || ''); };
+  var fmt = function (n) { var d = n.replace(/^55/, ''); return '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4); };
+  var agendarUrl = numeros.length ? waLink(numeros[0]) : insta; // sem número: leva ao Instagram
   $$('[data-agendar]').forEach(function (a) { a.href = agendarUrl; });
   $$('[data-instagram]').forEach(function (a) { a.href = insta; });
-  if (whats) { var w = $('[data-contato-whats]'); if (w) w.hidden = false; }
+
+  // Números no rodapé
+  var waLi = $('[data-contato-whats]');
+  if (waLi && numeros.length) {
+    waLi.querySelector('span').innerHTML = numeros.map(function (n) {
+      return '<a href="' + waLink(n) + '" target="_blank" rel="noopener">' + fmt(n) + '</a>';
+    }).join('<br>');
+    waLi.hidden = false;
+  }
+
+  // Com mais de um número: janela para o cliente escolher
+  if (numeros.length > 1) {
+    var modal = $('#wa-modal'), opts = $('#wa-options');
+    opts.innerHTML = numeros.map(function (n) {
+      return '<a class="btn btn--gold" href="' + waLink(n) + '" target="_blank" rel="noopener">' +
+        '<svg class="ico"><use href="#i-whats"/></svg> ' + fmt(n) + '</a>';
+    }).join('');
+    var openWa = function () { modal.hidden = false; requestAnimationFrame(function () { modal.classList.add('is-open'); }); };
+    var closeWa = function () { modal.classList.remove('is-open'); setTimeout(function () { modal.hidden = true; }, 250); };
+    $$('[data-agendar]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openWa(); });
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('.wa-modal__close') || e.target.closest('#wa-options a')) closeWa();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeWa(); });
+  }
 
   var tel = (C.telefone || '').trim();
   if (tel) {

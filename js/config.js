@@ -6,9 +6,10 @@
  * ==========================================================
  */
 window.DAMATA_CONFIG = {
-  // WhatsApp com DDI + DDD + número, só dígitos. Ex.: "5599991234567"
-  // Enquanto estiver vazio, os botões de agendamento levam ao Instagram.
-  whatsapp: "",
+  // WhatsApp com DDI (55) + DDD + número, só dígitos. Pode ter um ou mais.
+  // Com mais de um, o botão "Agendar" deixa o cliente escolher o número.
+  // Lista vazia: os botões de agendamento levam ao Instagram.
+  whatsapp: ["5599981847850", "5599991925030"],
 
   // Telefone como deve aparecer no site. Ex.: "(99) 99123-4567"
   telefone: "",

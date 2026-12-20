@@ -279,6 +279,19 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
 .lightbox.is-open img { transform: scale(1); }
 .lightbox__close { position: absolute; top: 1rem; right: 1.2rem; font-size: 2.4rem; line-height: 1; color: var(--white); width: 48px; height: 48px; }
 
+/* ---------- Escolha do WhatsApp ---------- */
+.wa-modal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 1.5rem; background: rgba(5,5,5,.8); backdrop-filter: blur(6px); opacity: 0; transition: opacity .3s; }
+.wa-modal.is-open { opacity: 1; }
+.wa-modal__box { position: relative; width: min(380px, 100%); background: var(--black); color: var(--white); border: 1px solid var(--line-dark); border-radius: calc(var(--radius) + 4px); padding: 2.2rem 1.8rem 1.8rem; text-align: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); transform: translateY(20px) scale(.97); transition: transform .4s var(--ease); }
+.wa-modal.is-open .wa-modal__box { transform: none; }
+.wa-modal__mark { width: 64px; height: 24px; color: var(--gold); margin-bottom: .8rem; }
+.wa-modal h3 { font-size: 1.9rem; margin-bottom: .3rem; }
+.wa-modal p { color: var(--muted-dark); margin-bottom: 1.4rem; font-size: .95rem; }
+.wa-modal__options { display: grid; gap: .7rem; }
+.wa-modal__options .btn { width: 100%; font-size: 1.05rem; }
+.wa-modal__close { position: absolute; top: .6rem; right: .8rem; width: 40px; height: 40px; font-size: 1.8rem; line-height: 1; color: var(--muted-dark); }
+.wa-modal__close:hover { color: var(--white); }
+
 /* ---------- Revelar ao rolar ---------- */
 .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -664,7 +677,7 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
         <h4>Contato</h4>
         <ul class="footer__list">
           <li data-contato-tel hidden><svg class="ico"><use href="#i-phone"/></svg> <a href="#" data-tel></a></li>
-          <li data-contato-whats hidden><svg class="ico"><use href="#i-whats"/></svg> <a href="#" data-agendar target="_blank" rel="noopener">WhatsApp</a></li>
+          <li data-contato-whats hidden><svg class="ico"><use href="#i-whats"/></svg> <span></span></li>
           <li><svg class="ico"><use href="#i-insta"/></svg> <a href="https://www.instagram.com/barbeariadamata/" data-instagram target="_blank" rel="noopener">@barbeariadamata</a></li>
           <li><svg class="ico"><use href="#i-pin"/></svg> <span>Rua Cloris Miranda, Centro<br>Bacabal – MA, 65700-000</span></li>
         </ul>
@@ -694,6 +707,17 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
   <!-- Botão flutuante WhatsApp (desktop) -->
   <a href="#" class="fab" data-agendar target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#i-whats"/></svg></a>
 
+  <!-- Escolha do WhatsApp -->
+  <div class="wa-modal" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-title" hidden>
+    <div class="wa-modal__box">
+      <button class="wa-modal__close" aria-label="Fechar">×</button>
+      <svg class="wa-modal__mark" aria-hidden="true"><use href="#i-mustache"/></svg>
+      <h3 id="wa-title">Agende seu horário</h3>
+      <p>Escolha um dos nossos WhatsApp:</p>
+      <div class="wa-modal__options" id="wa-options"></div>
+    </div>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" aria-label="Fechar">×</button>
@@ -709,9 +733,10 @@ h4 { font-family: var(--sans); font-size: .8rem; letter-spacing: .2em; text-tran
  * ==========================================================
  */
 window.DAMATA_CONFIG = {
-  // WhatsApp com DDI + DDD + número, só dígitos. Ex.: "5599991234567"
-  // Enquanto estiver vazio, os botões de agendamento levam ao Instagram.
-  whatsapp: "",
+  // WhatsApp com DDI (55) + DDD + número, só dígitos. Pode ter um ou mais.
+  // Com mais de um, o botão "Agendar" deixa o cliente escolher o número.
+  // Lista vazia: os botões de agendamento levam ao Instagram.
+  whatsapp: ["5599981847850", "5599991925030"],
 
   // Telefone como deve aparecer no site. Ex.: "(99) 99123-4567"
   telefone: "",
@@ -770,14 +795,40 @@ window.DAMATA_CONFIG = {
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
 
   /* ---------- Links de agendamento / contato ---------- */
-  var whats = (C.whatsapp || '').replace(/\D/g, '');
   var insta = C.instagram || 'https://www.instagram.com/barbeariadamata/';
-  var agendarUrl = whats
-    ? 'https://wa.me/' + whats + '?text=' + encodeURIComponent(C.mensagemWhatsapp || '')
-    : insta; // sem número: leva ao Instagram
+  var numeros = [].concat(C.whatsapp || []).map(function (n) { return String(n).replace(/\D/g, ''); }).filter(Boolean);
+  var waLink = function (n) { return 'https://wa.me/' + n + '?text=' + encodeURIComponent(C.mensagemWhatsapp || ''); };
+  var fmt = function (n) { var d = n.replace(/^55/, ''); return '(' + d.slice(0, 2) + ') ' + d.slice(2, -4) + '-' + d.slice(-4); };
+  var agendarUrl = numeros.length ? waLink(numeros[0]) : insta; // sem número: leva ao Instagram
   $$('[data-agendar]').forEach(function (a) { a.href = agendarUrl; });
   $$('[data-instagram]').forEach(function (a) { a.href = insta; });
-  if (whats) { var w = $('[data-contato-whats]'); if (w) w.hidden = false; }
+
+  // Números no rodapé
+  var waLi = $('[data-contato-whats]');
+  if (waLi && numeros.length) {
+    waLi.querySelector('span').innerHTML = numeros.map(function (n) {
+      return '<a href="' + waLink(n) + '" target="_blank" rel="noopener">' + fmt(n) + '</a>';
+    }).join('<br>');
+    waLi.hidden = false;
+  }
+
+  // Com mais de um número: janela para o cliente escolher
+  if (numeros.length > 1) {
+    var modal = $('#wa-modal'), opts = $('#wa-options');
+    opts.innerHTML = numeros.map(function (n) {
+      return '<a class="btn btn--gold" href="' + waLink(n) + '" target="_blank" rel="noopener">' +
+        '<svg class="ico"><use href="#i-whats"/></svg> ' + fmt(n) + '</a>';
+    }).join('');
+    var openWa = function () { modal.hidden = false; requestAnimationFrame(function () { modal.classList.add('is-open'); }); };
+    var closeWa = function () { modal.classList.remove('is-open'); setTimeout(function () { modal.hidden = true; }, 250); };
+    $$('[data-agendar]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); openWa(); });
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('.wa-modal__close') || e.target.closest('#wa-options a')) closeWa();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeWa(); });
+  }
 
   var tel = (C.telefone || '').trim();
   if (tel) {
