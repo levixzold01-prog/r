@@ -26,13 +26,13 @@ window.DAMATA_CONFIG = {
    * Deixe periodos: [] para mostrar "A confirmar".
    */
   horarios: [
-    { dia: "Segunda-feira", periodos: [], fechado: false },
-    { dia: "Terça-feira",   periodos: [], fechado: false },
-    { dia: "Quarta-feira",  periodos: [], fechado: false },
-    { dia: "Quinta-feira",  periodos: [], fechado: false },
-    { dia: "Sexta-feira",   periodos: [], fechado: false },
-    { dia: "Sábado",        periodos: [], fechado: false },
-    { dia: "Domingo",       periodos: [], fechado: false }
+    { dia: "Segunda-feira", periodos: [["08:30", "12:00"], ["14:30", "19:00"]], fechado: false },
+    { dia: "Terça-feira",   periodos: [["08:30", "12:00"], ["14:30", "19:00"]], fechado: false },
+    { dia: "Quarta-feira",  periodos: [["08:30", "12:00"], ["14:30", "19:00"]], fechado: false },
+    { dia: "Quinta-feira",  periodos: [["08:30", "12:00"], ["14:00", "19:00"]], fechado: false },
+    { dia: "Sexta-feira",   periodos: [["08:30", "12:00"], ["14:00", "19:00"]], fechado: false },
+    { dia: "Sábado",        periodos: [["08:30", "12:00"], ["14:00", "19:00"]], fechado: false },
+    { dia: "Domingo",       periodos: [["08:30", "12:30"]], fechado: false }
   ],
 
   /*
