@@ -1,0 +1,8 @@
+{
+  "name": "primeira-venda-24hr-video",
+  "private": true,
+  "description": "Fonte do vídeo vertical de 60s do curso Primeira Venda em 24HR",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}

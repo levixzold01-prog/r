@@ -1,0 +1,12 @@
+node_modules/
+gsap.min.js
+tts/
+stills/
+segs/
+*.wav
+*.mp4
+*.png
+sfx_cues.json
+timeline.json
+legendas.srt
+render.log
