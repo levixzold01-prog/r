@@ -23,12 +23,12 @@ def word(s,col,big):
 def captions(im,t):
     for c,(a,b) in zip(C,E):
         if not a<=t<b: continue
-        big=c[0][0]=='EU'; ws=[word(w[0].upper(),((255,214,60,255) if w[0].lower() in KEY else (255,255,255,255)) if t>=w[1]-.04 else (255,255,255,255),big) for w in c]; gap=-14 if not big else -4
+        big=c[0][0]=='EU'; ws=[word(w[0].upper(),((255,214,60,255) if w[0].lower() in KEY else (255,255,255,255)) if t>=w[1]-.04 else (255,255,255,255),big) for w in c]; gap=8 if not big else 14
         tot=sum(w.width for w in ws)+gap*(len(ws)-1); fit=min(1,960/tot); x=W_/2-tot*fit/2; y=1395
         for w,s in zip(c,ws):
             q=(t-w[1]+.05)/.26; 
             if q>0:
-                z=fit*(1-math.exp(-5*q)*math.cos(6*q)) if q<2.5 else fit; act=w[1]-.04<=t<w[2]+.04; z*=1.07 if act else 1; k=s.resize((max(1,int(s.width*z)),max(1,int(s.height*z))),Image.BICUBIC); 
+                z=fit*(1-math.exp(-5*q)*math.cos(6*q)) if q<2.5 else fit; act=w[1]-.04<=t<w[2]+.04; z*=1.04 if act else 1; k=s.resize((max(1,int(s.width*z)),max(1,int(s.height*z))),Image.BICUBIC); 
                 cx=x+s.width*fit/2; im.alpha_composite(k,(max(0,int(cx-k.width/2)),int(y-k.height/2+max(0,1-q)*26)))
             x+=(s.width+gap)*fit
 yy,xx=np.mgrid[0:H_,0:W_].astype(np.float32); vig=(1-.30*np.clip((((xx/W_-.5)/.75)**2+((yy/H_-.5)/.72)**2),0,1)**1.4)[...,None]
@@ -57,7 +57,7 @@ if __name__=='__main__':
     if len(sys.argv)>3:
         os.makedirs(out,exist_ok=True); [frame(int(f)).save(f'{out}/{int(f):04d}.png') for f in sys.argv[3].split(',')]; sys.exit()
     from multiprocessing import Pool
-    cv2.setNumThreads(1); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W_}x{H_}','-r',str(FPS),'-i','-','-i',A+'mix.wav','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000','-t','30','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    cv2.setNumThreads(1); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W_}x{H_}','-r',str(FPS),'-i','-','-i',A+'mix.wav','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-af','loudnorm=I=-14:TP=-1.2:LRA=9','-ar','48000','-t','30','-movflags','+faststart',out],stdin=subprocess.PIPE)
     with Pool(3) as q:
         for im in q.imap(frame,range(720),chunksize=4): p.stdin.write(im.tobytes())
     p.stdin.close(); sys.exit(p.wait())
