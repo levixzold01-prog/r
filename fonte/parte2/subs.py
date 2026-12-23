@@ -45,7 +45,7 @@ for l in L:
 E[:]=[x for x in E]
 ev(5.5,8.0,'T',"{\\pos(540,1180)\\fs84\\fad(100,200)}NAQUELA CIDADE…")
 ev(6.1,8.0,'T',"{\\pos(540,1340)\\fs200\\1c&H3232FF&\\fad(0,200)\\fscx160\\fscy160\\t(0,140,\\fscx100\\fscy100)}PARTE 2")
-ev(90.0,92.7,'T',"{\\pos(540,1420)\\fs130\\fad(200,250)}UM ANO DEPOIS…")
+ev(90.0,92.7,'T',"{\\pos(540,1660)\\fs130\\fad(200,250)}UM ANO DEPOIS…")
 ev(113.6,116.2,'T',"{\\pos(540,1330)\\fs112\\fad(120,150)}E VOCÊ…\\N{\\1c&H3232FF&}ABRIRIA A PORTA?")
 ev(118.5,119.45,'T',"{\\pos(540,1420)\\fs190\\1c&H3232FF&\\fscx160\\fscy160\\t(0,120,\\fscx100\\fscy100)}FIM?")
 open('subs.ass','w').write(H+'\n'.join(E)+'\n');print(len(E),'eventos')
