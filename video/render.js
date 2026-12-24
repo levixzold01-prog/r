@@ -9,4 +9,4 @@ const open=async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('p
   for(let i=Math.round(tot*k/N);i<Math.round(tot*(k+1)/N);i++){const buf=Buffer.from(await p.evaluate(t=>shot(t),i/FPS),'base64');if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();if(await done)throw Error('ffmpeg');await b.close()}));
  fs.writeFileSync(`${tmp}/l.txt`,[...Array(N)].map((_,k)=>`file '${k}.mp4'`).join('\n'));
  execFileSync('python3',[dir+'/audio.py',`${tmp}/a.wav`],{stdio:'inherit'});
- execFileSync('ffmpeg',['-v','error','-y','-f','concat','-i',`${tmp}/l.txt`,'-i',`${tmp}/a.wav`,'-c:v','copy','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-t',D,'-movflags','+faststart',dir+'/do-zero-ao-pix.mp4'],{stdio:'inherit'});fs.rmSync(tmp,{recursive:true});console.log('ok')})();
+ execFileSync('ffmpeg',['-v','error','-y','-f','concat','-i',`${tmp}/l.txt`,'-i',`${tmp}/a.wav`,'-c:v','copy','-af','alimiter=limit=0.84:level=false','-ar','48000','-c:a','aac','-b:a','192k','-t',D,'-movflags','+faststart',dir+'/do-zero-ao-pix.mp4'],{stdio:'inherit'});fs.rmSync(tmp,{recursive:true});console.log('ok')})();

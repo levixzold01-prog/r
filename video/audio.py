@@ -1,6 +1,7 @@
 """Trilha e efeitos originais, 100% sintetizados (120 BPM, la menor)."""
 import sys,wave
 import numpy as np
+MUSICA=False  # True = trilha + efeitos; False = só efeitos
 SR=48000;D=60;N=SR*D;rng=np.random.default_rng(7)
 mus=np.zeros((N,2));fx=np.zeros((N,2));duck=np.ones(N)
 def T(d):return np.arange(int(d*SR))/SR
@@ -99,5 +100,5 @@ for a in(45,46.5,47.5,48.25,49,49.5,50,50.5):cash(a,.17)
 riser(50,51);boom(51,.7)
 for i in range(9,42):cash(51+5.4*((i-8)/33)**(1/1.25),.055)
 boom(56.4,.7);bell(56.4,[69,76,81,88,93],.15);whoosh(57.5);bell(58.05,[81,88],.12);click(58,.4)
-x=mus*.9+fx;x=np.tanh(x*1.15);x/=abs(x).max()/.9;n=int(.7*SR);x[-n:]*=np.linspace(1,0,n)[:,None]
+x=mus*.9*MUSICA+fx;x=np.tanh(x*1.15);x/=abs(x).max()/.9;n=int(.7*SR);x[-n:]*=np.linspace(1,0,n)[:,None]
 w=wave.open(sys.argv[1],'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype('<i2').tobytes());w.close()
