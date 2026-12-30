@@ -24,7 +24,7 @@ export class Sky {
     this.pm = new THREE.PMREMGenerator(renderer); this.envScene = new THREE.Scene(); this.envDome = new THREE.Mesh(this.dome.geometry, this.dome.material); this.envScene.add(this.envDome); this.envKey = -99; this.pool = []; this.setQuality(q); this.buildRain();
   }
   setQuality(q) {
-    this.q = q; const s = this.sun.shadow; if (s.map) { s.map.dispose(); s.map = null; } s.mapSize.set(q.shadow || 512, q.shadow || 512); this.sun.castShadow = q.shadow > 0; const d = q.shadowDist; Object.assign(s.camera, { left: -d, right: d, top: d, bottom: -d, near: 1, far: 420 }); s.camera.updateProjectionMatrix(); s.bias = -0.0004; s.normalBias = d / 900; this.sd = d;
+    this.q = q; const s = this.sun.shadow; if (s.map) { s.map.dispose(); s.map = null; } s.mapSize.set(q.shadow || 512, q.shadow || 512); this.sun.castShadow = q.shadow > 0; const d = q.shadowDist; Object.assign(s.camera, { left: -d, right: d, top: d, bottom: -d, near: 1, far: 420 }); s.camera.updateProjectionMatrix(); s.bias = -0.00006; s.normalBias = d / 900; this.sd = d;
     for (const l of this.pool) { this.scene.remove(l, l.target); l.dispose(); } this.pool = []; for (let i = 0; i < q.lamps; i++) { const l = new THREE.SpotLight('#ffc27a', 0, 40, 1.2, 0.85, 1.6); this.scene.add(l, l.target); this.pool.push(l); }
   }
   setWeather(k) { this.kind = k; }
@@ -40,7 +40,7 @@ export class Sky {
     const tx = (2 * this.sd) / (this.q.shadow || 512), f = focus; this._r ||= new THREE.Matrix4(); this._r.lookAt(dir, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)); const inv = this._r.clone().invert(), p = f.clone().applyMatrix4(inv); p.x = Math.round(p.x / tx) * tx; p.y = Math.round(p.y / tx) * tx; p.applyMatrix4(this._r); L.target.position.copy(p); L.position.copy(p).addScaledVector(dir, 200);
     this.hemi.intensity = lerp(0.8, 0.4, day) + gold * 0.95 + over * day * 1.1 + this.flash; this.hemi.color.copy(this.u.uZen.value).lerp(C('#ffffff'), 0.4); this.dome.position.copy(cam.position);
     const fg = this.scene.fog; fg.color.copy(this.u.uHor.value).multiplyScalar(0.92); fg.near = lerp(this.q.far * 0.25, 12, rain * 0.7 + over * 0.12); fg.far = lerp(this.q.far, this.q.far * 0.42, rain);
-    const key = this.t * 3.5 + cov * 6 + (nig > 0.99 ? 0 : 0); if (Math.abs(key - this.envKey) > 1) { this.envKey = key; const old = this.rt; const nT = this.u.uFlash.value; this.u.uFlash.value = 0; this.envDome.material.toneMapped = false; this.rt = this.pm.fromScene(this.envScene, 0.02, 0.1, 100); this.u.uFlash.value = nT; this.scene.environment = this.rt.texture; if (old) old.dispose(); } this.scene.environmentIntensity = lerp(0.9, 0.62, day);
+    const key = this.t * 1.6 + cov * 4 + (nig > 0.99 ? 0 : 0); if (Math.abs(key - this.envKey) > 1) { this.envKey = key; const old = this.rt; const nT = this.u.uFlash.value; this.u.uFlash.value = 0; this.envDome.material.toneMapped = false; this.rt = this.pm.fromScene(this.envScene, 0.02, 0.1, 100); this.u.uFlash.value = nT; this.scene.environment = this.rt.texture; if (old) old.dispose(); } this.scene.environmentIntensity = lerp(0.9, 0.62, day);
     this.updateRain(cam, rain);
   }
   // luzes de poste: usa as mais próximas do jogador
@@ -57,8 +57,8 @@ export class Sky {
   updateRain(cam, r) { this.rain.visible = this.splash.visible = r > 0.03; if (!this.rain.visible) return; this.ru.uC.value.copy(cam.position); this.ru.uA.value = 0.34 * r * lerp(1, 0.4, this.night); this.rain.geometry.setDrawRange(0, Math.floor(5200 * Math.min(1, r * (this.q.rain || 1))) * 2); if (this.vel) this.ru.uV.value.copy(this.vel); this.splash.material.uniforms.uY.value = this.gy || 0; }
 }
 export const QUALITY = {
-  baixa: { shadow: 0, shadowDist: 30, R: 2, Rd: 0.55, far: 330, lamps: 0, tex: 512, post: false, traffic: 8, peds: 8, tufts: false, rain: 0.35, mirror: 0, aa: false },
-  media: { shadow: 1024, shadowDist: 36, R: 3, Rd: 1, far: 520, lamps: 3, tex: 1024, post: false, traffic: 14, peds: 16, tufts: true, rain: 0.6, mirror: 0, aa: true },
-  alta: { shadow: 2048, shadowDist: 48, R: 4, Rd: 1.6, far: 760, lamps: 6, tex: 1024, post: true, bloom: true, traffic: 22, peds: 26, tufts: true, rain: 1, mirror: 256, aa: true },
-  ultra: { shadow: 4096, shadowDist: 62, R: 6, Rd: 2.6, far: 1200, lamps: 8, tex: 2048, post: true, bloom: true, ao: true, traffic: 32, peds: 40, tufts: true, rain: 1, mirror: 512, aa: true },
+  baixa: { trees: 25, shadow: 0, shadowDist: 30, R: 2, Rd: 0.35, far: 330, lamps: 0, tex: 512, post: false, traffic: 8, peds: 8, tufts: false, rain: 0.35, mirror: 0, aa: false },
+  media: { trees: 45, shadow: 1024, shadowDist: 30, R: 3, Rd: 0.6, far: 520, lamps: 3, tex: 1024, post: false, traffic: 14, peds: 16, tufts: true, rain: 0.6, mirror: 0, aa: true },
+  alta: { trees: 80, shadow: 2048, shadowDist: 44, R: 4, Rd: 1.1, far: 760, lamps: 6, tex: 1024, post: true, bloom: true, traffic: 22, peds: 26, tufts: true, rain: 1, mirror: 256, aa: true },
+  ultra: { trees: 120, shadow: 4096, shadowDist: 62, R: 6, Rd: 2.6, far: 1200, lamps: 8, tex: 2048, post: true, bloom: true, ao: true, traffic: 32, peds: 40, tufts: true, rain: 1, mirror: 512, aa: true },
 };

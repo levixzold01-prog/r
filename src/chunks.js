@@ -59,14 +59,15 @@ export class Chunks {
       for (let i = ci - R; i <= ci + R; i++) for (let j = cj - R; j <= cj + R; j++) { const d = Math.hypot((i + 0.5) * B - x, (j + 0.5) * B - z) / B; if (d < R + 0.4 && Math.abs(i) < 19 && Math.abs(j) < 15) want.push([d, i, j]); }
       want.sort((a, b) => a[0] - b[0]); this.queue = want.filter((q) => !this.live.has(q[1] + ',' + q[2]));
       for (const [k, c] of this.live) { const d = Math.hypot((c.i + 0.5) * B - x, (c.j + 0.5) * B - z) / B; if (d > R + 1.2) { this.root.remove(c.g); c.g.traverse((o) => o.geometry && o.geometry.dispose()); this.live.delete(k); } }
-      this.placeTrees(x, z);
+      this.px = null;
     }
     const t0 = performance.now();
     while (performance.now() - t0 < budget) {
       if (!this.job) { const q = this.queue.shift(); if (!q) break; const k = q[1] + ',' + q[2]; if (this.live.has(k)) continue; this.job = this.build(q[1], q[2]); }
       if (this.job.next().done) this.job = null;
     }
-    for (const c of this.live.values()) { const dx = Math.max(c.i * B - x, x - (c.i + 1) * B, 0), dz = Math.max(c.j * B - z, z - (c.j + 1) * B, 0); c.det.visible = Math.hypot(dx, dz) < this.Rd * B; }
+    for (const c of this.live.values()) { const dx = Math.max(c.i * B - x, x - (c.i + 1) * B, 0), dz = Math.max(c.j * B - z, z - (c.j + 1) * B, 0); const d = Math.hypot(dx, dz), near = d < (this.sd || 40) + 6, far = d > 190; c.det.visible = d < this.Rd * B; if (c.near !== near) { c.near = near; for (const G of [c.bg, c.det]) for (const m of G.children) if (m.isMesh) m.castShadow = near && !m.material.userData.noCast; } if (c.far !== far) { c.far = far; for (const m of c.bg.children) if (m.name === 'pothole' || m.name === 'stone' || m.name === 'paint') m.visible = !far; } }
+    if (Math.hypot(x - (this.px ?? 1e9), z - (this.pz ?? 1e9)) > 14) { this.px = x; this.pz = z; this.placeTrees(x, z); }
   }
   get pending() { return this.queue.length + (this.job ? 1 : 0); }
   // superfície retangular seguindo o relevo
@@ -91,9 +92,9 @@ export class Chunks {
     for (const o of this.dec.get(key) || []) this.deco(b, d, o, wires); yield;
     for (const [p, q] of this.fen.get(key) || []) { for (const e of [p]) { const h = terrain(...e); d.at(0, 0, 0); d.cylW('solid', [e[0], h - 0.2, e[1]], [e[0], h + 1.25, e[1]], 0.05, 0.045, 5, '#6b5a45'); } for (const y of [0.45, 0.8, 1.15]) wires.push([p[0], terrain(...p) + y, p[1]], [q[0], terrain(...q) + y, q[1]]); }
     this.arena(i, j, b, d); yield;
-    const g = new THREE.Group(), bg = b.build(this.M); g.add(bg); yield; const det = d.build(this.M);
+    const g = new THREE.Group(), A = { alias: { metal: 'solid', blue: 'solid' } }, bg = b.build(this.M, A); g.add(bg); yield; const det = d.build(this.M, A);
     if (wires.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(wires.flat(), 3)); const l = new THREE.LineSegments(lg, this.M.wire); l.matrixAutoUpdate = false; det.add(l); }
-    g.add(det); this.root.add(g); this.live.set(key, { i, j, g, det });
+    g.add(det); this.root.add(g); this.live.set(key, { i, j, g, det, bg });
   }
 
   // ---------- terreno fora da cidade ----------
@@ -318,14 +319,14 @@ export class Chunks {
     G.bush = { trunk: trunk([[[0, -0.3, 0], [0, 0.5, 0], 0.05, 0.03]]), leaf: cards([[0, 0.6, 0, 0.8, 0.6]], 26, 0.85), low: cards([[0, 0.6, 0, 0.8, 0.6]], 8, 1.4), mat: LM };
     const fr = (n, seg) => { const a = []; for (let i = 0; i < n; i++) { const g = new THREE.PlaneGeometry(2.9, 1.1, seg, 1), p = g.attributes.position, up = 0.5 + (i % 3) * 0.28; for (let q = 0; q < p.count; q++) { const x = p.getX(q) + 1.45, z = p.getY(q); p.setXYZ(q, x * 0.93, x * up - x * x * (0.28 + up * 0.05) - Math.abs(z) * 0.25, z); } g.computeVertexNormals(); g.rotateY(i / n * 6.283 + (i % 2) * 0.2); g.translate(0.25, 6.1, 0); a.push(g); } return mergeGeometries(a); };
     G.palm = { trunk: trunk([[[0, -0.4, 0], [0.12, 3, 0], 0.17, 0.12], [[0.12, 3, 0], [0.25, 6.1, 0], 0.12, 0.1]]), leaf: fr(16, 5), low: fr(8, 2), mat: PM };
-    this.treeI = {}; for (const t in G) { const g = G[t], mk = (geo, m, n, c) => { const q = new THREE.InstancedMesh(geo, m, n); q.count = 0; q.frustumCulled = false; q.castShadow = c; q.receiveShadow = c; this.scene.add(q); return q; }; this.treeI[t] = { trunk: mk(g.trunk, bark, 1400, true), leaf: mk(g.leaf, g.mat, 500, true), low: mk(g.low, g.mat, 1400, false) }; if (t === 'bush') this.treeI[t].trunk.visible = false; }
+    this.treeI = {}; for (const t in G) { const g = G[t], mk = (geo, m, n, c) => { const q = new THREE.InstancedMesh(geo, m, n); q.count = 0; q.frustumCulled = false; q.castShadow = c; q.receiveShadow = c; this.scene.add(q); return q; }; this.treeI[t] = { trunk: mk(g.trunk, bark, 1400, false), trunkN: mk(g.trunk, bark, 500, true), leaf: mk(g.leaf, g.mat, 500, true), low: mk(g.low, g.mat, 1400, false) }; if (t === 'bush') this.treeI[t].trunk.visible = this.treeI[t].trunkN.visible = false; }
     // tufos de capim ao redor do jogador
     const bm = leafM(T.grassBlade), q1 = new THREE.PlaneGeometry(0.75, 0.42); q1.translate(0, 0.19, 0); const q2 = q1.clone().rotateY(1.57); const gg = mergeGeometries([q1, q2]); const n = gg.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0); this.tufts = new THREE.InstancedMesh(gg, bm, 3200); this.tufts.count = 0; this.tufts.frustumCulled = false; this.tufts.receiveShadow = true; this.scene.add(this.tufts); this.leafMats = [LM, PM, bm];
   }
   placeTrees(x, z) {
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3(), C = {}; for (const t in this.treeI) C[t] = [0, 0, 0]; const far = this.R * B * 1.25, near = Math.min(130, this.Rd * B * 0.9);
-    for (const o of this.w.trees) { const d = Math.hypot(o.x - x, o.z - z); if (d > far) continue; const I = this.treeI[o.t], c = C[o.t]; m.compose(p.set(o.x, terrain(o.x, o.z) + 0.05, o.z), q.setFromAxisAngle(Y, o.r), s.setScalar(o.s)); if (c[0] < 1400) I.trunk.setMatrixAt(c[0]++, m); if (d < near && c[1] < 500) I.leaf.setMatrixAt(c[1]++, m); else if (c[2] < 1400) I.low.setMatrixAt(c[2]++, m); }
-    for (const t in this.treeI) { const I = this.treeI[t], c = C[t]; I.trunk.count = c[0]; I.leaf.count = c[1]; I.low.count = c[2]; for (const k of ['trunk', 'leaf', 'low']) I[k].instanceMatrix.needsUpdate = true; }
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3(), C = {}; for (const t in this.treeI) C[t] = [0, 0, 0]; const far = this.R * B * 1.25, near = this.treeNear || 52;
+    for (const o of this.w.trees) { const d = Math.hypot(o.x - x, o.z - z); if (d > far) continue; const I = this.treeI[o.t], c = C[o.t]; m.compose(p.set(o.x, (o.ty ??= terrain(o.x, o.z)) + 0.05, o.z), q.setFromAxisAngle(Y, o.r), s.setScalar(o.s)); if (d < near && c[1] < 500) { I.trunkN.setMatrixAt(c[1], m); I.leaf.setMatrixAt(c[1]++, m); } else if (c[2] < 1400) { I.trunk.setMatrixAt(c[2], m); I.low.setMatrixAt(c[2]++, m); } }
+    for (const t in this.treeI) { const I = this.treeI[t], c = C[t]; I.trunk.count = c[2]; I.leaf.count = I.trunkN.count = c[1]; I.low.count = c[2]; for (const k of ['trunk', 'trunkN', 'leaf', 'low']) I[k].instanceMatrix.needsUpdate = true; }
   }
   updateTufts(x, z, on) {
     if (!on) { this.tufts.count = 0; this.tx = null; return; } const s = 1.15, ci = Math.round(x / 8), cj = Math.round(z / 8); if (this.tx === ci && this.tz === cj) return; this.tx = ci; this.tz = cj; const R = 30, m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), sc = new THREE.Vector3(); let n = 0;

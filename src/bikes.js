@@ -23,9 +23,9 @@ export const BIKES = [
   mk({ id: 'cg160start', name: 'Honda CG 160 Start', short: '160 Start', mass: 117, cv: 14.9, nm: 13.7, rpmP: 8000, rpmT: 7000, red: 9400, vmax: 117,
     price: 5600, brakeF: 0.78, tank: 16.1, tone: { body: 132, bite: 0.44, rasp: 0.26, vol: 0.85 },
     look: { cat: 'street', head: 'cg2', wheel: 'raiado', front: 'drum', rear: 'drum', shock: 'dual', tank: [0.22, 0.53, 0.16], shroud: 0.6, color: '#1b1d22', color2: '#7d8288', decal: 'START', dash: 'digital', fins: true, tail: 0.04 } }),
-  mk({ id: 'cg160fan', name: 'Honda CG 160 Fan', short: '160 Fan', mass: 118, cv: 15.1, nm: 14.0, rpmP: 8000, rpmT: 7000, red: 9400, vmax: 118,
-    price: 6900, tank: 16.1, tone: { body: 130, bite: 0.46, rasp: 0.27, vol: 0.88 },
-    look: { cat: 'street', head: 'cg2', wheel: 'liga5', front: 'disc', rear: 'drum', shock: 'dual', tank: [0.22, 0.53, 0.165], shroud: 0.8, color: '#0d2d6b', color2: '#15171a', decal: 'FAN 160', dash: 'digital', fins: true, tail: 0.04 } }),
+  mk({ id: 'cg160fan', name: 'Honda CG 160 Fan', short: '160 Fan', mass: 117, cv: 14.7, nm: 14.0, rpmP: 8500, rpmT: 6750, red: 9400, vmax: 118,
+    price: 6900, tank: 14, tone: { body: 130, bite: 0.46, rasp: 0.27, vol: 0.88 },
+    look: { cat: 'street', body: 'cg160', head: 'cgled', wheel: 'ligaCG', front: 'disc', rear: 'drum', shock: 'dual', tank: [0.22, 0.53, 0.135], color: '#a80d16', color2: '#15171a', decal: 'FAN', dash: 'digital', fins: true, tail: 0.04 } }),
   mk({ id: 'cg160titan', name: 'Honda CG 160 Titan', short: '160 Titan', mass: 121, cv: 15.1, nm: 14.0, rpmP: 8000, rpmT: 7000, red: 9500, vmax: 120,
     price: 8300, brakeF: 1.0, tank: 16.1, wr: 0.11, tone: { body: 128, bite: 0.5, rasp: 0.3, vol: 0.9 },
     look: { cat: 'street', head: 'cg2', wheel: 'liga6', front: 'disc', rear: 'disc', shock: 'dual', tank: [0.23, 0.54, 0.17], shroud: 1, color: '#c8101a', color2: '#1b1c20', decal: 'TITAN 160', dash: 'digital', fins: true, tail: 0.06 } }),
@@ -65,7 +65,7 @@ export const bikeById = (id) => BIKES.find((b) => b.id === id) || BIKES[0];
 export const DEFAULT_CUSTOM = (spec) => ({
   color: spec.look.color, color2: spec.look.color2, finish: 'metalico', sticker: 'original', stickerColor: '#ffffff',
   exhaust: 'original', wheel: spec.look.wheel, wheelColor: spec.look.wheel === 'raiado' ? '#b9bcc0' : '#17181a', tire: 'rua',
-  mirror: 'original', bar: 'original', seat: 'original', headlight: 'halogena', fairing: 'original',
+  mirror: 'original', bar: 'original', seat: 'original', headlight: spec.look.head === 'cgled' ? 'led' : 'halogena', fairing: 'original',
   antenna: false, crashbar: false, handguard: false, topbox: false, neon: 'off', plate: 'GRA1U25',
   preload: 0.5, stiffF: 0.5, stiffR: 0.5, damping: 0.5,
 });
@@ -73,7 +73,7 @@ export const DEFAULT_CUSTOM = (spec) => ({
 // Opções da oficina: [id, nome, preço]
 export const PARTS = {
   exhaust: [['original', 'Original', 0], ['esportivo', 'Esportivo curto', 450], ['reta', 'Reta (direto)', 280], ['oval', 'Oval carbono', 890], ['alto', 'Alto trail', 620]],
-  wheel: [['raiado', 'Raiada', 380], ['liga5', 'Liga 5 pontas', 640], ['liga6', 'Liga 6 pontas', 690], ['ligaY', 'Liga em Y', 820], ['liga7', 'Liga 7 pontas', 990], ['disco', 'Disco fechado', 750]],
+  wheel: [['raiado', 'Raiada', 380], ['liga5', 'Liga 5 pontas', 640], ['ligaCG', 'Liga original CG 160', 560], ['liga6', 'Liga 6 pontas', 690], ['ligaY', 'Liga em Y', 820], ['liga7', 'Liga 7 pontas', 990], ['disco', 'Disco fechado', 750]],
   tire: [['rua', 'Rua', 0], ['esportivo', 'Esportivo macio', 520], ['trail', 'Misto trail', 480]],
   mirror: [['original', 'Original', 0], ['esportivo', 'Esportivo', 120], ['redondo', 'Mini redondo', 90], ['sem', 'Sem retrovisor', 0]],
   bar: [['original', 'Original', 0], ['alto', 'Alto', 180], ['baixo', 'Baixo (tomazeli)', 210], ['fatbar', 'Fatbar', 340]],
