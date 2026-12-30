@@ -57,8 +57,8 @@ export class Sky {
   updateRain(cam, r) { this.rain.visible = this.splash.visible = r > 0.03; if (!this.rain.visible) return; this.ru.uC.value.copy(cam.position); this.ru.uA.value = 0.34 * r * lerp(1, 0.4, this.night); this.rain.geometry.setDrawRange(0, Math.floor(5200 * Math.min(1, r * (this.q.rain || 1))) * 2); if (this.vel) this.ru.uV.value.copy(this.vel); this.splash.material.uniforms.uY.value = this.gy || 0; }
 }
 export const QUALITY = {
-  baixa: { px: 0.75, shadow: 0, shadowDist: 30, R: 2, Rd: 0.55, far: 330, lamps: 0, tex: 512, post: false, traffic: 8, peds: 8, tufts: false, rain: 0.35, mirror: 0, aa: false },
-  media: { px: 1, shadow: 1024, shadowDist: 36, R: 3, Rd: 1, far: 520, lamps: 3, tex: 1024, post: false, traffic: 14, peds: 16, tufts: true, rain: 0.6, mirror: 0, aa: true },
-  alta: { px: 1.5, shadow: 2048, shadowDist: 48, R: 4, Rd: 1.6, far: 760, lamps: 6, tex: 1024, post: true, bloom: true, traffic: 22, peds: 26, tufts: true, rain: 1, mirror: 256, aa: true },
-  ultra: { px: 2, shadow: 4096, shadowDist: 62, R: 6, Rd: 2.6, far: 1200, lamps: 8, tex: 2048, post: true, bloom: true, ao: true, traffic: 32, peds: 40, tufts: true, rain: 1, mirror: 512, aa: true },
+  baixa: { shadow: 0, shadowDist: 30, R: 2, Rd: 0.55, far: 330, lamps: 0, tex: 512, post: false, traffic: 8, peds: 8, tufts: false, rain: 0.35, mirror: 0, aa: false },
+  media: { shadow: 1024, shadowDist: 36, R: 3, Rd: 1, far: 520, lamps: 3, tex: 1024, post: false, traffic: 14, peds: 16, tufts: true, rain: 0.6, mirror: 0, aa: true },
+  alta: { shadow: 2048, shadowDist: 48, R: 4, Rd: 1.6, far: 760, lamps: 6, tex: 1024, post: true, bloom: true, traffic: 22, peds: 26, tufts: true, rain: 1, mirror: 256, aa: true },
+  ultra: { shadow: 4096, shadowDist: 62, R: 6, Rd: 2.6, far: 1200, lamps: 8, tex: 2048, post: true, bloom: true, ao: true, traffic: 32, peds: 40, tufts: true, rain: 1, mirror: 512, aa: true },
 };
