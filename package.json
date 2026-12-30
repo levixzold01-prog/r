@@ -1,0 +1,13 @@
+{
+  "name": "grau-brasil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Projeto Grau Brasil — simulador 3D de motos e grau",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": { "ws": "8.18.3" },
+  "engines": { "node": ">=20" }
+}

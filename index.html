@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Grau Brasil</title>
+<meta name="claude:search" content="Jogo 3D de motos em português: simulador de grau (empinada) em mundo aberto com cidade brasileira, comunidade, rodovia, estrada de terra e arena. O jogador pilota 15 motos, personaliza na garagem, compra na loja, faz desafios e competições. Simulador de moto, jogo de moto brasileiro, wheelie simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a4d2e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="css/ui.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-label="Jogo"></canvas>
+<div id="fade"></div>
+<div id="hud" hidden>
+  <canvas id="mini" width="360" height="360"></canvas>
+  <div id="place"></div>
+  <canvas id="cluster" width="640" height="440"></canvas>
+  <div id="wallet"><b id="money"></b><span id="lvl"></span><i><u id="xp"></u></i></div>
+  <div id="obj" hidden></div>
+  <div id="grau" hidden><canvas id="ang" width="300" height="170"></canvas><div><b id="gt"></b><span id="gp"></span><em id="gs"></em></div></div>
+  <div id="prompt" hidden></div>
+  <div id="big"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="chat" hidden><div id="log"></div><form id="cf"><input id="ci" maxlength="120" placeholder="Enter para falar" autocomplete="off"></form></div>
+</div>
+<div id="touch"></div>
+<div id="ui"></div>
+<div id="load"><div class="placa"><h1>Grau Brasil</h1><p id="lmsg">Carregando o motor gráfico…</p><div class="bar"><i id="lbar"></i></div></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
